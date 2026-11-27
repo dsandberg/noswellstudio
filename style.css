@@ -960,6 +960,29 @@ section .wrap {
   width: 180px;
   height: 95px;
 }
+/* Glosgalax: mörkblå telefon. Bilderna är från webben, utan statusrad och kameraö, så
+   telefonen ritar ön och lämnar plats för den ovanför bilden. */
+.glos .phone {
+  background: #0b0f19;
+}
+.glos .phone img {
+  padding-top: 13%;
+  object-position: top;
+}
+.glos .phone::after {
+  content: '';
+  position: absolute;
+  top: calc(11px + 3.5%);
+  left: 50%;
+  width: 30%;
+  aspect-ratio: 3.4;
+  translate: -50%;
+  border-radius: 999px;
+  background: #000;
+}
+.glos .phone.small::after {
+  top: calc(9px + 3.5%);
+}
 
 /* Testsidan (testa.html): knappen till TestFlight i stället för butikslänkarna */
 .hero-text .btn {
