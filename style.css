@@ -103,6 +103,27 @@
   --body-shade: rgba(61, 37, 65, 0.2);
 }
 
+/* Glosgalax (temat Midnatt) */
+:root.glos {
+  --sky: #26324a;
+  --sky-deep: #1e283c;
+  --cloud: #36445f;
+  --cloud-pale: #a3adc2;
+  --cloud-light: #efe8db;
+  --on-sky-muted: #d3dae6;
+  --accent: #6f5fd0;
+  --accent-edge: #4b3e9f;
+  --accent-deep: #5a4bb8;
+  --extra: #d9a77a;
+  --planet: #6e8fc4;
+  --planet-ring: #9db5dd;
+  --gas-giant: #d9a77a;
+  --gas-giant-band: #c08a5e;
+  --gas-giant-spot: #6f5fd0;
+  --body-shade: rgba(30, 40, 60, 0.3);
+  --body-sheen: rgba(255, 248, 236, 0.35);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -929,6 +950,15 @@ section .wrap {
 .big-rocket {
   width: 60px;
   height: 96px;
+}
+/* Glosgalax: stjärnbilden är liggande */
+.glos .logo svg {
+  width: 61px;
+  height: 32px;
+}
+.glos .big-rocket {
+  width: 180px;
+  height: 95px;
 }
 
 /* Testsidan (testa.html): knappen till TestFlight i stället för butikslänkarna */

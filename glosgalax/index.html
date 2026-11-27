@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="sv" class="glos">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Inte sökbar än: tas bort när sidan ska synas i sökmotorer. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Glosgalax – glosträning för barn 9–12 år</title>
+    <meta
+      name="description"
+      content="Lägg in veckans glosor och träna genom att skriva orden, som på förhöret. Varje ord som sitter tänder en stjärna. Inga köp i appen, ingen reklam."
+    />
+    <meta name="theme-color" content="#26324A" />
+    <link rel="icon" href="favicon.png" />
+    <link
+      rel="preload"
+      href="../fonts/Fredoka_600SemiBold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../fonts/Fredoka_700Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../fonts/Jost_400Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../fonts/Jost_600SemiBold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <!-- Appens stjärnbild från startsidan (src/components/HeroConstellation.tsx) -->
+        <symbol id="constellation" viewBox="4 14 232 122">
+          <path
+            d="M18 112L60 90L102 98L138 62L186 34L224 68L198 112"
+            fill="none"
+            stroke="var(--hl)"
+            stroke-width="2.5"
+            stroke-opacity=".6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M198 112L150 120"
+            stroke="#5C6A86"
+            stroke-width="2"
+            stroke-dasharray="1 6"
+            stroke-linecap="round"
+          />
+          <circle
+            cx="150"
+            cy="120"
+            r="10"
+            fill="none"
+            stroke="var(--on-sky-muted)"
+            stroke-width="1.5"
+            stroke-dasharray="2 4"
+          />
+          <circle cx="150" cy="120" r="3.5" fill="var(--on-sky-muted)" />
+          <path
+            d="M18 104L20.1 109.1L25.6 109.5L21.4 113.1L22.7 118.5L18 115.6L13.3 118.5L14.6 113.1L10.4 109.5L15.9 109.1ZM60 81L62.4 86.7L68.6 87.2L63.9 91.3L65.3 97.3L60 94L54.7 97.3L56.1 91.3L51.4 87.2L57.6 86.7ZM102 90L104.1 95.1L109.6 95.5L105.4 99.1L106.7 104.5L102 101.6L97.3 104.5L98.6 99.1L94.4 95.5L99.9 95.1ZM138 51L140.9 58L148.5 58.6L142.7 63.5L144.5 70.9L138 67L131.5 70.9L133.3 63.5L127.5 58.6L135.1 58ZM186 21L189.4 29.3L198.4 30L191.6 35.8L193.6 44.5L186 39.9L178.4 44.5L180.4 35.8L173.6 30L182.6 29.3ZM224 59L226.4 64.7L232.6 65.2L227.9 69.3L229.3 75.3L224 72L218.7 75.3L220.1 69.3L215.4 65.2L221.6 64.7ZM198 102L200.6 108.4L207.5 108.9L202.3 113.4L203.9 120.1L198 116.5L192.1 120.1L193.7 113.4L188.5 108.9L195.4 108.4Z"
+            fill="var(--hl)"
+            stroke="var(--hl-edge)"
+            stroke-width="1"
+          />
+        </symbol>
+        <symbol id="apple" viewBox="0 0 24 24">
+          <path
+            fill="#fff"
+            d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"
+          />
+        </symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path d="M4 2.5v19l10.5-9.5z" fill="#34A853" />
+          <path d="M4 2.5l10.5 10 3-2.8L6 2.9C5.3 2.5 4.6 2.4 4 2.5z" fill="#4285F4" />
+          <path d="M4 21.5c.6.1 1.3 0 2-.4l11.5-6.6-3-2.8z" fill="#EA4335" />
+          <path d="M17.5 9.7l-3 2.8 3 2.8 3-1.7c.9-.5.9-1.7 0-2.2z" fill="#FBBC04" />
+        </symbol>
+        <!-- Ikonerna i föräldrarutan -->
+        <symbol id="i-wallet" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" fill="var(--hl-pale)" />
+          <g
+            transform="translate(8 8)"
+            fill="none"
+            stroke="var(--on-card)"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M19 7V5.5A1.5 1.5 0 0 0 17.5 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-3"
+            />
+            <path d="M3 6a2 2 0 0 0 2 2h14a1 1 0 0 1 1 1v3" />
+            <path d="M21 12v4h-4a2 2 0 0 1 0-4z" />
+          </g>
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" fill="var(--hl-pale)" />
+          <g
+            transform="translate(8 8)"
+            fill="none"
+            stroke="var(--on-card)"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" />
+            <path d="M9 12l2 2 4-4" />
+          </g>
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" fill="var(--hl-pale)" />
+          <g
+            transform="translate(8 8)"
+            fill="none"
+            stroke="var(--on-card)"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+          </g>
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" fill="var(--hl-pale)" />
+          <g
+            transform="translate(8 8)"
+            fill="none"
+            stroke="var(--on-card)"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </g>
+        </symbol>
+        <symbol id="i-trophy" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" fill="var(--hl-pale)" />
+          <g
+            transform="translate(8 8)"
+            fill="none"
+            stroke="var(--on-card)"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M8 4h8v5a4 4 0 0 1-8 0z" />
+            <path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4" />
+            <path d="M8 20h8l-1-3H9z" />
+          </g>
+        </symbol>
+        <symbol id="i-globe" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" fill="var(--hl-pale)" />
+          <g
+            transform="translate(8 8)"
+            fill="none"
+            stroke="var(--on-card)"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z" />
+          </g>
+        </symbol>
+
+        <!-- Himlakropparna i appen (src/components/sky/) -->
+        <clipPath id="body-clip"><circle r="50" /></clipPath>
+        <symbol id="ringed" viewBox="-100 -50 200 100">
+          <g transform="translate(0 0) rotate(-14)">
+            <path
+              d="M -90 0 A 90 19 0 0 1 90 0"
+              stroke="var(--planet-ring)"
+              stroke-width="10"
+              fill="none"
+            />
+            <path
+              d="M -72 0 A 72 14.5 0 0 1 72 0"
+              stroke="var(--planet-ring)"
+              stroke-width="8"
+              fill="none"
+            />
+          </g>
+          <g clip-path="url(#body-clip)">
+            <circle r="50" fill="var(--planet)" />
+            <g transform="rotate(-14)">
+              <rect x="-50" y="-50" width="100" height="18" fill="var(--body-shade)" />
+              <rect x="-50" y="-24" width="100" height="6" fill="var(--body-sheen)" />
+              <rect x="-50" y="26" width="100" height="7" fill="var(--body-shade)" />
+            </g>
+            <g transform="translate(0 8) rotate(-14)">
+              <path
+                d="M 90 0 A 90 19 0 0 1 -90 0"
+                stroke="var(--body-shade)"
+                stroke-width="10"
+                fill="none"
+              />
+              <path
+                d="M 72 0 A 72 14.5 0 0 1 -72 0"
+                stroke="var(--body-shade)"
+                stroke-width="8"
+                fill="none"
+              />
+            </g>
+            <circle
+              cx="-10"
+              cy="-10"
+              r="80"
+              stroke="var(--body-shade)"
+              stroke-width="50"
+              fill="none"
+            />
+          </g>
+          <g transform="translate(0 0) rotate(-14)">
+            <path
+              d="M 90 0 A 90 19 0 0 1 -90 0"
+              stroke="var(--planet-ring)"
+              stroke-width="10"
+              fill="none"
+            />
+            <path
+              d="M 72 0 A 72 14.5 0 0 1 -72 0"
+              stroke="var(--planet-ring)"
+              stroke-width="8"
+              fill="none"
+            />
+          </g>
+        </symbol>
+        <symbol id="giant" viewBox="-50 -50 100 100">
+          <g clip-path="url(#body-clip)">
+            <circle r="50" fill="var(--gas-giant)" />
+            <g transform="rotate(-8)">
+              <rect x="-50" y="-36" width="100" height="7" fill="var(--gas-giant-band)" />
+              <rect x="-50" y="-20" width="100" height="10" fill="var(--gas-giant-band)" />
+              <rect x="-50" y="-2" width="100" height="6" fill="var(--gas-giant-band)" />
+              <rect x="-50" y="14" width="100" height="11" fill="var(--gas-giant-band)" />
+              <rect x="-50" y="33" width="100" height="7" fill="var(--gas-giant-band)" />
+              <ellipse cx="14" cy="20" rx="12" ry="7" fill="var(--gas-giant-spot)" />
+              <ellipse cx="12" cy="18" rx="6" ry="3" fill="var(--body-sheen)" />
+            </g>
+            <circle
+              cx="-10"
+              cy="-10"
+              r="80"
+              stroke="var(--body-shade)"
+              stroke-width="50"
+              fill="none"
+            />
+          </g>
+        </symbol>
+        <symbol id="small-planet" viewBox="-50 -50 100 100">
+          <g clip-path="url(#body-clip)">
+            <circle r="50" fill="var(--extra)" />
+            <ellipse cx="-4" cy="-46" rx="24" ry="12" fill="var(--body-sheen)" />
+            <ellipse cx="10" cy="8" rx="16" ry="8" fill="var(--body-shade)" />
+            <ellipse cx="-20" cy="22" rx="9" ry="5" fill="var(--body-shade)" />
+            <circle
+              cx="-10"
+              cy="-10"
+              r="80"
+              stroke="var(--body-shade)"
+              stroke-width="50"
+              fill="none"
+            />
+          </g>
+        </symbol>
+        <symbol id="star" viewBox="0 0 24 24">
+          <path
+            d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z"
+            fill="var(--star)"
+            stroke="var(--star)"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <!-- Appens molnbank (src/components/sky/CloudBank.tsx) -->
+        <filter id="cloud-shadow" x="-5%" y="-20%" width="110%" height="140%">
+          <feDropShadow dx="0" dy="-5" stdDeviation="0" flood-color="#000" flood-opacity="0.15" />
+        </filter>
+        <g id="cloud-1">
+          <circle cx="-355" cy="93" r="85" />
+          <circle cx="-235" cy="113" r="75" />
+          <circle cx="-75" cy="103" r="95" />
+          <circle cx="15" cy="107" r="75" />
+          <circle cx="35" cy="93" r="85" />
+          <circle cx="155" cy="113" r="75" />
+          <circle cx="315" cy="103" r="95" />
+          <circle cx="405" cy="107" r="75" />
+          <circle cx="425" cy="93" r="85" />
+          <circle cx="545" cy="113" r="75" />
+          <circle cx="705" cy="103" r="95" />
+          <circle cx="795" cy="107" r="75" />
+          <circle cx="815" cy="93" r="85" />
+          <circle cx="935" cy="113" r="75" />
+          <circle cx="1095" cy="103" r="95" />
+          <circle cx="1185" cy="107" r="75" />
+          <circle cx="1205" cy="93" r="85" />
+          <circle cx="1325" cy="113" r="75" />
+          <circle cx="1485" cy="103" r="95" />
+          <circle cx="1575" cy="107" r="75" />
+          <circle cx="1595" cy="93" r="85" />
+          <circle cx="1715" cy="113" r="75" />
+          <circle cx="1875" cy="103" r="95" />
+          <circle cx="1965" cy="107" r="75" />
+        </g>
+        <g id="cloud-2">
+          <circle cx="-355" cy="133" r="75" />
+          <circle cx="-40" cy="136" r="80" />
+          <circle cx="35" cy="133" r="75" />
+          <circle cx="350" cy="136" r="80" />
+          <circle cx="425" cy="133" r="75" />
+          <circle cx="740" cy="136" r="80" />
+          <circle cx="815" cy="133" r="75" />
+          <circle cx="1130" cy="136" r="80" />
+          <circle cx="1205" cy="133" r="75" />
+          <circle cx="1520" cy="136" r="80" />
+          <circle cx="1595" cy="133" r="75" />
+          <circle cx="1910" cy="136" r="80" />
+        </g>
+        <g id="cloud-3">
+          <circle cx="10" cy="138" r="60" />
+          <circle cx="400" cy="138" r="60" />
+          <circle cx="790" cy="138" r="60" />
+          <circle cx="1180" cy="138" r="60" />
+          <circle cx="1570" cy="138" r="60" />
+          <circle cx="1960" cy="138" r="60" />
+        </g>
+        <g id="cloud-4">
+          <circle cx="-310" cy="158" r="70" />
+          <circle cx="-190" cy="148" r="70" />
+          <circle cx="-75" cy="167" r="75" />
+          <circle cx="80" cy="158" r="70" />
+          <circle cx="200" cy="148" r="70" />
+          <circle cx="315" cy="167" r="75" />
+          <circle cx="470" cy="158" r="70" />
+          <circle cx="590" cy="148" r="70" />
+          <circle cx="705" cy="167" r="75" />
+          <circle cx="860" cy="158" r="70" />
+          <circle cx="980" cy="148" r="70" />
+          <circle cx="1095" cy="167" r="75" />
+          <circle cx="1250" cy="158" r="70" />
+          <circle cx="1370" cy="148" r="70" />
+          <circle cx="1485" cy="167" r="75" />
+          <circle cx="1640" cy="158" r="70" />
+          <circle cx="1760" cy="148" r="70" />
+          <circle cx="1875" cy="167" r="75" />
+        </g>
+        <g id="cloud-5">
+          <circle cx="-355" cy="179" r="65" />
+          <circle cx="-230" cy="190" r="70" />
+          <circle cx="-115" cy="189" r="65" />
+          <circle cx="-10" cy="176" r="60" />
+          <circle cx="35" cy="179" r="65" />
+          <circle cx="160" cy="190" r="70" />
+          <circle cx="275" cy="189" r="65" />
+          <circle cx="380" cy="176" r="60" />
+          <circle cx="425" cy="179" r="65" />
+          <circle cx="550" cy="190" r="70" />
+          <circle cx="665" cy="189" r="65" />
+          <circle cx="770" cy="176" r="60" />
+          <circle cx="815" cy="179" r="65" />
+          <circle cx="940" cy="190" r="70" />
+          <circle cx="1055" cy="189" r="65" />
+          <circle cx="1160" cy="176" r="60" />
+          <circle cx="1205" cy="179" r="65" />
+          <circle cx="1330" cy="190" r="70" />
+          <circle cx="1445" cy="189" r="65" />
+          <circle cx="1550" cy="176" r="60" />
+          <circle cx="1595" cy="179" r="65" />
+          <circle cx="1720" cy="190" r="70" />
+          <circle cx="1835" cy="189" r="65" />
+          <circle cx="1940" cy="176" r="60" />
+        </g>
+      </defs>
+    </svg>
+
+    <div class="sky">
+      <div class="sky-deco" aria-hidden="true">
+        <i class="dot big tw" style="left: 62.3%; top: 66.8%; --d: 1.3s"></i
+        ><i class="dot big" style="left: 94.2%; top: 66.6%; --d: 1.57s"></i
+        ><i class="dot big" style="left: 2.9%; top: 41.9%; --d: 1.84s"></i
+        ><i class="dot" style="left: 64.9%; top: 81.1%; --d: 2.11s"></i
+        ><i class="dot tw" style="left: 46.9%; top: 22.2%; --d: 2.38s"></i
+        ><i class="dot" style="left: 57.4%; top: 1.2%; --d: 2.65s"></i
+        ><i class="dot big" style="left: 27.9%; top: 82.5%; --d: 2.92s"></i
+        ><i class="dot" style="left: 16%; top: 71.7%; --d: 3.19s"></i
+        ><i class="dot tw" style="left: 61.7%; top: 11.4%; --d: 3.46s"></i
+        ><i class="dot" style="left: 87.1%; top: 18.9%; --d: 3.73s"></i
+        ><i class="dot" style="left: 98.2%; top: 78.5%; --d: 4s"></i
+        ><i class="dot big" style="left: 96.1%; top: 48.5%; --d: 4.27s"></i
+        ><i class="dot big tw" style="left: 20.5%; top: 84.7%; --d: 4.54s"></i
+        ><i class="dot" style="left: 96.7%; top: 80.4%; --d: 4.81s"></i
+        ><i class="dot" style="left: 36.1%; top: 14.9%; --d: 5.08s"></i
+        ><i class="dot big" style="left: 6.5%; top: 27.1%; --d: 5.35s"></i
+        ><i class="dot tw" style="left: 0.3%; top: 61%; --d: 5.62s"></i
+        ><i class="dot" style="left: 31%; top: 73.7%; --d: 5.89s"></i
+        ><i class="dot big" style="left: 31.6%; top: 43.3%; --d: 6.16s"></i
+        ><i class="dot" style="left: 5.7%; top: 87.8%; --d: 6.43s"></i
+        ><i class="dot tw" style="left: 75%; top: 76%; --d: 6.7s"></i
+        ><i class="dot" style="left: 78.8%; top: 33%; --d: 6.97s"></i
+        ><i class="dot" style="left: 0.9%; top: 4.2%; --d: 7.24s"></i
+        ><i class="dot big" style="left: 95.5%; top: 17.7%; --d: 7.51s"></i
+        ><i class="dot tw" style="left: 93%; top: 84.8%; --d: 7.78s"></i
+        ><i class="dot big" style="left: 35.5%; top: 47.2%; --d: 8.05s"></i
+        ><svg class="gold" style="left: 24%; top: 20%; width: 20px; --d: 1.7s">
+          <use href="#star" /></svg
+        ><svg class="gold" style="left: 66%; top: 14%; width: 18px; --d: 2.01s">
+          <use href="#star" /></svg
+        ><svg class="gold" style="left: 46%; top: 6%; width: 24px; --d: 2.32s">
+          <use href="#star" /></svg
+        ><svg class="gold" style="left: 8%; top: 40%; width: 16px; --d: 2.63s">
+          <use href="#star" /></svg
+        ><svg class="gold" style="left: 90%; top: 62%; width: 14px; --d: 2.94s">
+          <use href="#star" />
+        </svg>
+        <svg class="body giant"><use href="#giant" /></svg>
+        <svg class="body small-planet"><use href="#small-planet" /></svg>
+        <i class="meteor m1"></i><i class="meteor m2"></i>
+      </div>
+      <header class="site-head">
+        <div class="wrap">
+          <a class="logo" href="#top">
+            <svg aria-hidden="true"><use href="#constellation" /></svg>
+            <span class="wordmark">Glos<b>galax</b></span>
+          </a>
+          <nav aria-label="Sidan">
+            <a href="#sa-funkar-det">Så fungerar det</a>
+            <a href="#larande">Vad barnet lär sig</a>
+            <a href="#foraldrar">För föräldrar</a>
+            <a href="#hjalp">Hjälp</a>
+            <a href="#ladda-ner">Ladda ner</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="hero" id="top">
+        <div class="wrap">
+          <div class="hero-text">
+            <span class="eyebrow">Glosträning för barn 9–12 år</span>
+            <h1>Bli redo för glosförhöret</h1>
+            <p class="lead">
+              Lägg in veckans glosor och träna genom att skriva orden, precis som på förhöret. För
+              varje steg får barnet lite mindre hjälp, och varje ord som sitter tänder en stjärna i
+              stjärnbilden.
+            </p>
+            <!-- Butikslänkarna läggs in när appen finns i butikerna. -->
+            <div class="badges">
+              <a class="badge" href="#ladda-ner">
+                <svg aria-hidden="true"><use href="#apple" /></svg>
+                <span>Hämta i<strong>App Store</strong></span>
+              </a>
+              <a class="badge" href="#ladda-ner">
+                <svg aria-hidden="true"><use href="#play" /></svg>
+                <span>Ladda ned på<strong>Google Play</strong></span>
+              </a>
+            </div>
+            <a class="try-link" href="#prova">Prova gratis i webbläsaren →</a>
+            <div class="facts">
+              <span>Inga köp i appen</span><span>Ingen reklam</span><span>Ingen spårning</span
+              ><span>Inga konton</span>
+            </div>
+          </div>
+          <div class="hero-phone">
+            <svg class="body ringed"><use href="#ringed" /></svg>
+            <div class="phone">
+              <img
+                src="media/start.jpg"
+                alt="Startsidan med stjärnbilden och listorna med veckans glosor"
+              />
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <svg
+      class="clouds"
+      viewBox="0 0 1440 152"
+      preserveAspectRatio="xMidYMin slice"
+      aria-hidden="true"
+    >
+      <use class="drift-1" href="#cloud-1" filter="url(#cloud-shadow)" />
+      <use class="drift-2" href="#cloud-2" filter="url(#cloud-shadow)" />
+      <use class="drift-3" href="#cloud-3" filter="url(#cloud-shadow)" />
+      <use class="drift-4" href="#cloud-4" filter="url(#cloud-shadow)" />
+      <use class="drift-5" href="#cloud-5" filter="url(#cloud-shadow)" />
+    </svg>
+
+    <section class="paper" id="sa-funkar-det">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Så fungerar det</span>
+          <h2>Från glosbladet till förhöret</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Lägg in glosorna</h3>
+            <p>
+              Skriv in veckans ord och vad de heter, ett par i taget. Eller klistra in hela listan,
+              till exempel från lärarens meddelande.
+            </p>
+          </li>
+          <li>
+            <h3>Träna steg för steg</h3>
+            <p>
+              Först syns hela ordet svagt, sedan bara vissa bokstäver, och till sist skriver barnet
+              helt utan hjälp.
+            </p>
+          </li>
+          <li>
+            <h3>Repetera och ta provet</h3>
+            <p>
+              Alla ord blandas, och provet går till som på riktigt. När alla ord sitter är barnet
+              redo för förhöret.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" id="se-spelet">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Se spelet</span>
+          <h2>Så ser det ut i telefonen</h2>
+        </div>
+        <div class="shots" tabindex="0" aria-label="Bilder ur spelet">
+          <figure>
+            <div class="phone small">
+              <img
+                src="media/start.jpg"
+                alt="Startsidan med listorna och hur redo barnet är för varje förhör"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              Alla glosor på ett ställe<span>Varje lista visar hur redo barnet är</span>
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="phone small">
+              <img
+                src="media/skriv.jpg"
+                alt="En ny lista där barnet skriver in orden och vad de heter"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              Lägg in orden snabbt<span>Skriv in dem eller klistra in hela listan</span>
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="phone small">
+              <img
+                src="media/lista.jpg"
+                alt="Listan med stjärnbilden, stegen och nedräkningen till förhöret"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              Sex steg till förhöret<span>Med nedräkning till dagen för förhöret</span>
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="phone small">
+              <img
+                src="media/trana.jpg"
+                alt="Barnet har skrivit cloud för moln och fått rätt"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              Skriv som på förhöret<span>Barnet skriver hela ordet själv</span>
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="phone small">
+              <img
+                src="media/nastan.jpg"
+                alt="Nästan rätt: appen visar hur rain stavas"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>Nästan rätt?<span>Appen visar hur ordet stavas</span></figcaption>
+          </figure>
+          <figure>
+            <div class="phone small">
+              <img
+                src="media/resultat.jpg"
+                alt="Rundan är klar: alla ord sitter och hela stjärnbilden lyser"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              Stjärnbilden tänds<span>En stjärna för varje ord som sitter</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="carousel-nav on-desktop">
+          <button class="prev" type="button" aria-label="Föregående bilder">←</button>
+          <button class="next" type="button" aria-label="Nästa bilder">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper" id="larande">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Vad barnet lär sig</span>
+          <h2>Orden, och hur de stavas</h2>
+          <p>
+            Glosgalax passar barn i 9–12-årsåldern som har glosförhör i skolan. Barnet tränar på
+            precis de ord som kommer på förhöret, och skriver dem som på förhöret.
+          </p>
+        </div>
+        <div class="learn-grid">
+          <div>
+            <h3>Stavning, som på förhöret</h3>
+            <p>
+              Barnet skriver varje ord själv, bokstav för bokstav. Är det nästan rätt visar appen
+              hur ordet stavas.
+            </p>
+          </div>
+          <div>
+            <h3>Mindre hjälp för varje steg</h3>
+            <p>Hjälpen blir mindre för varje steg, tills barnet skriver orden helt utan stöd.</p>
+          </div>
+          <div>
+            <h3>Ett ord sitter på riktigt</h3>
+            <p>
+              Ett ord räknas som inlärt först när barnet skriver det rätt utan hjälp. Då tänds dess
+              stjärna.
+            </p>
+          </div>
+          <div>
+            <h3>Åt båda hållen</h3>
+            <p>
+              Barnet kan träna från svenska till det nya språket eller tvärtom. Riktningen går att
+              byta när som helst.
+            </p>
+          </div>
+        </div>
+        <div class="levels-wrap">
+          <table class="levels">
+            <thead>
+              <tr>
+                <th>Steg</th>
+                <th>Så här tränar barnet</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Lär dig</th>
+                <td>Hela ordet syns svagt i rutorna</td>
+              </tr>
+              <tr>
+                <th>Börja skriva</th>
+                <td>Varannan bokstav syns</td>
+              </tr>
+              <tr>
+                <th>Antal bokstäver</th>
+                <td>En tom ruta för varje bokstav</td>
+              </tr>
+              <tr>
+                <th>Skriv fritt</th>
+                <td>Ingen hjälp alls</td>
+              </tr>
+              <tr>
+                <th>Repetera</th>
+                <td>Alla ord blandade</td>
+              </tr>
+              <tr>
+                <th>Prov</th>
+                <td>Som på förhöret, svaren visas på slutet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper" id="foraldrar">
+      <div class="wrap">
+        <div class="promise">
+          <div class="sec-head">
+            <span class="eyebrow">För föräldrar</span>
+            <h2>Ett mål: redo för förhöret</h2>
+            <p>Korta stunder med veckans glosor, utan reklam, abonnemang eller annat som stör.</p>
+          </div>
+          <div class="trust">
+            <div>
+              <svg aria-hidden="true"><use href="#i-wallet" /></svg>
+              <h3>Betala en gång</h3>
+              <p>Inga abonnemang, allt ingår.</p>
+            </div>
+            <div>
+              <svg aria-hidden="true"><use href="#i-shield" /></svg>
+              <h3>Ingen reklam</h3>
+              <p>Bara glosorna och stjärnorna.</p>
+            </div>
+            <div>
+              <svg aria-hidden="true"><use href="#i-lock" /></svg>
+              <h3>Ingen spårning</h3>
+              <p>Inga konton. Glosorna sparas bara i telefonen eller surfplattan.</p>
+            </div>
+            <div>
+              <svg aria-hidden="true"><use href="#i-clock" /></svg>
+              <h3>Korta stunder</h3>
+              <p>En runda tar bara några minuter. Ljud, musik och vibration går att stänga av.</p>
+            </div>
+            <div>
+              <svg aria-hidden="true"><use href="#i-trophy" /></svg>
+              <h3>Inga poäng</h3>
+              <p>Ingen topplista. Barnet ser bara hur redo det är för förhöret.</p>
+            </div>
+            <div>
+              <svg aria-hidden="true"><use href="#i-globe" /></svg>
+              <h3>Alla språk</h3>
+              <p>Engelska, tyska, franska, spanska eller något annat språk. Appen är på svenska.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band try" id="prova">
+      <div class="wrap">
+        <div class="text">
+          <span class="eyebrow">Prova först</span>
+          <h2>Testa i webbläsaren</h2>
+          <p>
+            Osäker på om Glosgalax passar ditt barn? Prova gratis, direkt i webbläsaren, med en kort
+            lista med glosor. I appen får alla veckans glosor plats, i så många listor du vill.
+          </p>
+        </div>
+        <a class="btn" href="https://dsandberg.github.io/glosgalax-test/">Prova gratis</a>
+      </div>
+    </section>
+
+    <section class="band help" id="hjalp">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Hjälp och kontakt</span>
+          <h2>Frågor om Glosgalax?</h2>
+          <p>
+            Mejla oss om du har en fråga eller om något inte fungerar som det ska. Skriv gärna
+            vilken telefon eller surfplatta du har och vilken version av appen du använder.
+          </p>
+        </div>
+        <a class="btn" href="mailto:hi@noswell.se">Mejla hi@noswell.se</a>
+        <div class="learn-grid">
+          <div>
+            <h3>Hur lägger jag in nya glosor?</h3>
+            <p>
+              Tryck på Ny lista på startsidan. Skriv in orden ett par i taget, eller tryck på
+              Klistra in och klistra in hela listan på en gång.
+            </p>
+          </div>
+          <div>
+            <h3>Hur stänger jag av ljudet?</h3>
+            <p>
+              Tryck på kugghjulet uppe i hörnet på startsidan. Där kan du stänga av Ljud, Musik och
+              Vibration.
+            </p>
+          </div>
+          <div>
+            <h3>Behöver appen internet?</h3>
+            <p>
+              Nej. Appen fungerar utan internet, kräver inget konto och skickar ingenting över
+              internet. Glosorna sparas bara i enheten. Läs mer i
+              <a href="integritet.html">integritetspolicyn</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <svg
+      class="clouds flip"
+      viewBox="0 0 1440 152"
+      preserveAspectRatio="xMidYMin slice"
+      aria-hidden="true"
+    >
+      <use class="drift-1" href="#cloud-1" filter="url(#cloud-shadow)" />
+      <use class="drift-2" href="#cloud-2" filter="url(#cloud-shadow)" />
+      <use class="drift-3" href="#cloud-3" filter="url(#cloud-shadow)" />
+      <use class="drift-4" href="#cloud-4" filter="url(#cloud-shadow)" />
+      <use class="drift-5" href="#cloud-5" filter="url(#cloud-shadow)" />
+    </svg>
+
+    <section class="sky cta" id="ladda-ner">
+      <div class="sky-deco" aria-hidden="true">
+        <svg class="gold" style="left: 10%; top: 22%; width: 18px; --d: 1.7s">
+          <use href="#star" /></svg
+        ><svg class="gold" style="left: 84%; top: 16%; width: 22px; --d: 2.01s">
+          <use href="#star" /></svg
+        ><svg class="gold" style="left: 92%; top: 70%; width: 14px; --d: 2.32s">
+          <use href="#star" /></svg
+        ><svg class="gold" style="left: 18%; top: 74%; width: 14px; --d: 2.63s">
+          <use href="#star" />
+        </svg>
+        <i class="meteor m1"></i>
+      </div>
+      <div class="wrap">
+        <svg class="big-rocket" aria-hidden="true"><use href="#constellation" /></svg>
+        <h2>Ladda ner Glosgalax</h2>
+        <p>För iPhone, iPad och Android. Du betalar en gång, sedan ingår allt.</p>
+        <div class="badges">
+          <a class="badge" href="#ladda-ner">
+            <svg aria-hidden="true"><use href="#apple" /></svg>
+            <span>Hämta i<strong>App Store</strong></span>
+          </a>
+          <a class="badge" href="#ladda-ner">
+            <svg aria-hidden="true"><use href="#play" /></svg>
+            <span>Ladda ned på<strong>Google Play</strong></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <a class="sibling" href="../raketord/">
+          <img src="../raketord/media/ikon.png" alt="" />
+          <span>
+            <small>Fler appar</small>
+            <strong>Raketord</strong>
+            Träna läsflyt ett ord i taget.
+          </span>
+        </a>
+        <nav class="foot-links" aria-label="Sidfot">
+          <a href="skola.html">För skolor</a>
+          <a href="integritet.html">Integritetspolicy</a>
+          <a href="../">No Swell Studio</a>
+          <a href="mailto:hi@noswell.se">hi@noswell.se</a>
+          <span>© 2026 Glosgalax</span>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      // Pilarna bläddrar en skärmbredd i bildraden.
+      const shots = document.querySelector('.shots');
+      const [prev, next] = document.querySelectorAll('.carousel-nav button');
+      const update = () => {
+        prev.disabled = shots.scrollLeft <= 0;
+        next.disabled = shots.scrollLeft + shots.clientWidth >= shots.scrollWidth - 1;
+      };
+      prev.addEventListener('click', () => shots.scrollBy({ left: -shots.clientWidth }));
+      next.addEventListener('click', () => shots.scrollBy({ left: shots.clientWidth }));
+      shots.addEventListener('scroll', update);
+      update();
+    </script>
+  </body>
+</html>
