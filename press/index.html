@@ -10,22 +10,12 @@
     />
     <!-- Inte sökbar än: tas bort när sidan ska synas i sökmotorer. -->
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#0F2A33" />
+    <meta name="theme-color" content="#F3EFE6" />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
     <style>
-      @font-face {
-        font-family: 'Fredoka';
-        font-weight: 700;
-        font-display: swap;
-        src: url('../fonts/Fredoka_700Bold.woff2') format('woff2');
-      }
-      @font-face {
-        font-family: 'Jost';
-        font-weight: 300;
-        font-display: swap;
-        src: url('../fonts/Jost_300Light.woff2') format('woff2');
-      }
+      /* Pressrummet ser ut som en tidning: papper, svart tryck, en rubrikserif, tunna linjer
+         och bildtexter. Surfaren längst ner (media/surfer.jpg) tonas in i papperet. */
       @font-face {
         font-family: 'Jost';
         font-weight: 400;
@@ -46,286 +36,480 @@
       }
 
       :root {
-        --bg: #0f2a33;
-        --line: #24434c;
-        --text: #eaf2f0;
-        --muted: #a9c3c4;
-        --soft: #c3d6d6;
-        --paper: #fff8ec;
-        --hl: #f2c25c;
+        color-scheme: light;
+        --paper: #f3efe6;
+        --ink: #1d1d1b;
+        --text: #3d3a35;
+        --muted: #6b675f;
+        --rule: #cfc8ba;
+        --accent: #b04a25;
+        --serif: 'Didot', 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, serif;
+        --sans: 'Jost', system-ui, sans-serif;
       }
       * {
         box-sizing: border-box;
       }
+      html {
+        scroll-behavior: smooth;
+      }
       body {
         margin: 0;
-        background: var(--bg);
+        background: var(--paper);
         color: var(--text);
-        font-family: 'Jost', system-ui, sans-serif;
+        font-family: var(--sans);
+        font-size: 17px;
         overflow-x: hidden;
       }
       a {
-        color: var(--text);
+        color: var(--ink);
+      }
+      p {
+        line-height: 1.65;
       }
       .wrap {
-        max-width: 1200px;
+        position: relative;
+        max-width: 1160px;
         margin: 0 auto;
         padding-inline: 20px;
       }
-      .site-head {
-        padding-top: 24px;
-      }
-      .brand {
-        display: inline-block;
-        padding: 10px 0;
-        font-weight: 600;
-        font-size: 17px;
+
+      /* Tidningshuvudet, överst och igen längst ner */
+      .topline {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px 24px;
+        padding-top: 28px;
+        font-size: 13px;
         letter-spacing: 0.16em;
         text-transform: uppercase;
+      }
+      .topline a {
         text-decoration: none;
       }
-      .hero {
-        padding-top: clamp(48px, 10vw, 96px);
+      .topline nav {
+        display: flex;
+        gap: 20px;
       }
-      .eyebrow {
-        margin: 0 0 16px;
-        font-size: 16px;
-        letter-spacing: 0.06em;
+      .topline nav a {
         color: var(--muted);
       }
-      h1 {
+      .topline nav a:hover {
+        color: var(--accent);
+      }
+      .masthead {
+        margin: clamp(32px, 7vw, 64px) 0 0;
+        color: var(--ink);
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(64px, 15vw, 168px);
+        line-height: 0.9;
+        letter-spacing: -0.02em;
+      }
+      .masthead i {
+        display: block;
+        margin-bottom: 0.06em;
+        color: var(--accent);
+        font-size: 0.28em;
+        letter-spacing: 0;
+      }
+      .dateline {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 6px 24px;
+        margin: 28px 0 0;
+        padding: 10px 0;
+        border-top: 3px double var(--ink);
+        border-bottom: 1px solid var(--ink);
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+      .standfirst {
+        margin: clamp(32px, 6vw, 56px) 0 0;
+        max-width: 30em;
+        color: var(--ink);
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: clamp(22px, 3.4vw, 30px);
+        line-height: 1.35;
+      }
+
+      /* Avdelningarna: nummer, en linje och en stor serifrubrik */
+      section {
+        padding-top: clamp(72px, 12vw, 120px);
+      }
+      .section-head {
+        margin-bottom: clamp(32px, 5vw, 48px);
+        padding-top: 12px;
+        border-top: 1px solid var(--ink);
+      }
+      .section-head p {
         margin: 0;
-        font-weight: 300;
-        font-size: clamp(52px, 12vw, 88px);
+        font-size: 13px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      h2 {
+        margin: 8px 0 0;
+        color: var(--ink);
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(48px, 9vw, 88px);
         line-height: 1;
         letter-spacing: -0.01em;
       }
-      .lead {
-        margin: 24px 0 0;
-        max-width: 32em;
-        font-size: clamp(18px, 4.6vw, 21px);
-        line-height: 1.5;
-        color: var(--soft);
+      /* Ryggen i vänstermarginalen, som på en tidningssida */
+      @media (min-width: 1300px) {
+        section::before {
+          content: 'No Swell Studio · Press room';
+          position: absolute;
+          left: -36px;
+          writing-mode: vertical-rl;
+          transform: rotate(180deg);
+          font-size: 11px;
+          letter-spacing: 0.3em;
+          text-transform: uppercase;
+          color: var(--muted);
+        }
       }
-      section {
-        padding-top: clamp(64px, 12vw, 96px);
-      }
-      h2 {
-        margin: 0 0 24px;
-        font-weight: 400;
-        font-size: clamp(32px, 7vw, 44px);
-      }
-      p {
-        line-height: 1.6;
-      }
-      .text {
-        max-width: 40em;
-        font-size: 18px;
-        color: var(--soft);
-      }
-      .text p {
-        margin: 0 0 16px;
-      }
-      .app-list {
-        display: flex;
-        flex-direction: column;
-        gap: 32px;
-      }
+
+      /* En artikel per app: faktaspalt till vänster, texten till höger */
       .app {
-        padding: clamp(28px, 6vw, 56px);
-        border-radius: clamp(24px, 4vw, 32px);
-        color: var(--paper);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px 56px;
+        padding: clamp(40px, 6vw, 64px) 0;
+        border-top: 1px solid var(--rule);
       }
-      .app.rw {
-        --sky: #3b6f7e;
-        --sky-deep: #2f5f6e;
-        --ink: #24434c;
-        --muted-on-sky: #dce8ea;
-        background: var(--sky);
+      .app:first-of-type {
+        border-top: 0;
+        padding-top: 0;
       }
-      .app.km {
-        --sky: #663f64;
-        --sky-deep: #553453;
-        --ink: #3d2541;
-        --muted-on-sky: #eedfe8;
-        background: var(--sky);
+      @media (min-width: 860px) {
+        .app {
+          grid-template-columns: 260px minmax(0, 1fr);
+        }
       }
-      .app.gg {
-        --sky: #26324a;
-        --sky-deep: #1e283c;
-        --ink: #24434c;
-        --muted-on-sky: #d3dae6;
-        background: var(--sky);
-      }
-      .app-head {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-      }
-      .app-head img {
-        width: clamp(64px, 14vw, 88px);
+      .app aside img {
+        display: block;
+        width: 96px;
         height: auto;
         border-radius: 22%;
       }
-      .wordmark {
-        margin: 0;
-        font-family: 'Fredoka', sans-serif;
-        font-weight: 700;
-        font-size: clamp(36px, 9vw, 60px);
-        line-height: 1.1;
-        text-shadow: 0 0.06em 0 var(--sky-deep);
-      }
-      .wordmark b {
-        color: var(--hl);
-      }
-      .app .short {
-        margin: 24px 0 0;
-        max-width: 30em;
-        font-size: clamp(18px, 4.6vw, 22px);
-        line-height: 1.5;
-      }
-      .app .long {
-        margin: 16px 0 0;
-        max-width: 40em;
-        font-size: 17px;
-        color: var(--muted-on-sky);
-      }
       .facts {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 20px 32px;
-        margin: 32px 0 0;
+        margin: 24px 0 0;
+      }
+      .facts div {
+        padding: 12px 0;
+        border-top: 1px solid var(--rule);
       }
       .facts dt,
       h4 {
-        font-size: 13px;
-        font-weight: 400;
-        letter-spacing: 0.12em;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: var(--muted-on-sky);
+        color: var(--muted);
       }
       .facts dd {
-        margin: 6px 0 0;
-        font-size: 18px;
-        font-weight: 500;
+        margin: 4px 0 0;
+        color: var(--ink);
+        font-size: 15px;
+        line-height: 1.45;
+      }
+      .kicker {
+        margin: 0;
+        font-size: 13px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      h3 {
+        margin: 8px 0 0;
+        color: var(--ink);
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(40px, 6vw, 64px);
+        line-height: 1.05;
+      }
+      .app .short {
+        margin: 16px 0 0;
+        max-width: 28em;
+        color: var(--ink);
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: clamp(20px, 2.6vw, 24px);
         line-height: 1.4;
+      }
+      .app .long {
+        margin: 24px 0 0;
+        max-width: 38em;
+      }
+      .app .long::first-letter {
+        float: left;
+        margin: 0.08em 0.1em 0 0;
+        color: var(--accent);
+        font-family: var(--serif);
+        font-size: 3.6em;
+        line-height: 0.8;
       }
       h4 {
         margin: 40px 0 16px;
       }
       .shots {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-        gap: 12px;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 24px 16px;
         margin: 0;
         padding: 0;
         list-style: none;
+      }
+      .shots figure {
+        margin: 0;
+      }
+      /* Telefonen runt skärmbilderna, som på appsidorna. Raketords och Kometmattes bilder
+         har redan statusraden och kameraön. */
+      .shots a {
+        position: relative;
+        display: block;
+        padding: 5px;
+        border-radius: 24px;
+        background: var(--ink);
+        box-shadow: 0 6px 0 rgba(0, 0, 0, 0.12);
       }
       .shots img {
         display: block;
         width: 100%;
         height: auto;
+        aspect-ratio: 600 / 1304;
+        object-fit: cover;
+        border-radius: 19px;
+        background: var(--rule);
+      }
+      /* Glosgalax bilder är från webben, utan statusrad och kameraö: telefonen ritar ön och
+         lämnar plats för den ovanför bilden. */
+      .shots.glos a {
+        background: #0b0f19;
+      }
+      .shots.glos img {
+        padding-top: 13%;
+        object-position: top;
+        background: #26324a;
+      }
+      .shots.glos a::after {
+        content: '';
+        position: absolute;
+        top: calc(5px + 3.5%);
+        left: 50%;
+        width: 30%;
+        aspect-ratio: 3.4;
+        translate: -50%;
+        border-radius: 999px;
+        background: #000;
+      }
+      .shots figcaption {
+        margin-top: 8px;
+        color: var(--muted);
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 14px;
+        line-height: 1.35;
+      }
+      .promo {
+        margin: 40px 0 0;
+      }
+      .promo img {
+        display: block;
+        width: 100%;
+        height: auto;
         border-radius: 12px;
-        background: var(--ink);
+      }
+      .promo figcaption {
+        margin-top: 10px;
+        color: var(--muted);
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 15px;
       }
       .files {
+        margin: 40px 0 0;
+        padding: 0;
+        list-style: none;
+        border-bottom: 1px solid var(--rule);
+      }
+      .files li {
+        border-top: 1px solid var(--rule);
+      }
+      .files a {
         display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 20px;
-      }
-      .file {
-        display: inline-flex;
-        align-items: center;
-        min-height: 48px;
-        padding: 0 22px;
-        border-radius: 999px;
-        background: var(--paper);
-        color: var(--ink);
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding: 14px 0;
         text-decoration: none;
-        font-weight: 600;
-        font-size: 16px;
+        font-weight: 500;
       }
-      .file small {
-        margin-left: 8px;
+      .files a:hover {
+        color: var(--accent);
+      }
+      .files small {
+        color: var(--muted);
+        font-size: 14px;
         font-weight: 400;
-        opacity: 0.7;
+        white-space: nowrap;
+      }
+      .files small::after {
+        content: ' →';
+        color: var(--accent);
       }
       .note {
-        margin: 16px 0 0;
-        font-size: 15px;
+        margin: 0;
+        padding-top: 16px;
+        border-top: 1px solid var(--rule);
         color: var(--muted);
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 16px;
+      }
+
+      /* Vem som gör apparna: två spalter och ett citat mellan linjer */
+      .story {
+        max-width: 760px;
+      }
+      @media (min-width: 860px) {
+        .story .cols {
+          columns: 2;
+          column-gap: 48px;
+        }
+      }
+      .story p {
+        margin: 0 0 16px;
+      }
+      .story .cols p:first-child::first-letter {
+        float: left;
+        margin: 0.08em 0.1em 0 0;
+        color: var(--accent);
+        font-family: var(--serif);
+        font-size: 3.6em;
+        line-height: 0.8;
+      }
+      .pull {
+        margin: 32px 0;
+        padding: 24px 0;
+        border-block: 1px solid var(--ink);
+        color: var(--ink);
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: clamp(28px, 4vw, 40px);
+        line-height: 1.2;
+        text-align: center;
       }
       .promise {
         display: flex;
         flex-wrap: wrap;
-        gap: 10px 28px;
-        list-style: none;
+        gap: 8px 0;
         margin: 24px 0 0;
         padding: 0;
-        font-size: 17px;
-        color: var(--soft);
+        list-style: none;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink);
       }
-      .contact {
-        padding-bottom: clamp(64px, 12vw, 96px);
+      .promise li:not(:last-child)::after {
+        content: '·';
+        margin: 0 14px;
+        color: var(--accent);
       }
       .contact a {
-        font-size: clamp(22px, 5vw, 28px);
-        font-weight: 500;
+        color: var(--accent);
+        font-family: var(--serif);
+        font-size: clamp(32px, 5vw, 48px);
       }
-      .site-foot {
-        border-top: 1px solid var(--line);
+
+      /* Slutet: tidningshuvudet igen, över surfaren som tonas in i papperet */
+      .colophon {
+        position: relative;
+        margin-top: clamp(72px, 12vw, 120px);
+        padding-top: clamp(200px, 30vw, 380px);
+        padding-bottom: 40px;
+        overflow: hidden;
       }
-      .site-foot .wrap {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 16px;
-        padding-top: 32px;
-        padding-bottom: 48px;
-        font-size: 15px;
-        color: var(--muted);
+      /* Surfaren står till höger, tryckt i svart på papperet: himlen och skummet blir papper
+         (multiply med vitt), bara vågen och surfaren syns. Vågen tonas ut åt vänster och nedåt. */
+      .colophon::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(100%, 760px);
+        background: url('media/surfer.jpg') 45% 30% / cover no-repeat;
+        filter: grayscale(1) brightness(1.25) contrast(1.45);
+        mix-blend-mode: multiply;
+        opacity: 0.75;
+        mask-image:
+          linear-gradient(to right, transparent, #000 45%),
+          linear-gradient(to bottom, transparent, #000 20%, #000 60%, transparent 88%);
+        mask-composite: intersect;
       }
-      .site-foot a {
-        color: inherit;
+      /* På telefonen står surfaren ovanför tidningshuvudet, inte bakom det */
+      @media (max-width: 699px) {
+        .colophon {
+          padding-top: 300px;
+        }
+        .colophon::before {
+          bottom: auto;
+          height: 320px;
+        }
+      }
+      .colophon .masthead {
+        margin: 0;
+        font-size: clamp(48px, 10vw, 112px);
+      }
+      .colophon .dateline {
+        margin-top: 20px;
       }
     </style>
   </head>
   <body>
     <!-- Pressrummet: allt pressmaterial för alla apparna, bara på engelska. Ingen spårning. -->
-    <header class="site-head">
-      <div class="wrap"><a class="brand" href="../">No Swell Studio</a></div>
+    <header class="wrap">
+      <div class="topline">
+        <a href="../">No Swell Studio</a>
+        <nav aria-label="Sections">
+          <a href="#apps">The apps</a>
+          <a href="#maker">The maker</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <h1 class="masthead"><i>the</i>Press room</h1>
+      <p class="dateline">
+        <span>No Swell Studio</span>
+        <span>Learning games for kids</span>
+        <span>English edition</span>
+      </p>
+      <p class="standfirst">
+        Everything you need to write about RocketWords, CometMath, and Glosgalax: facts,
+        descriptions, app icons, screenshots, and video. Use them freely in articles and reviews
+        about the apps.
+      </p>
     </header>
     <main>
-      <section class="hero wrap">
-        <p class="eyebrow">Press</p>
-        <h1>Press room</h1>
-        <p class="lead">
-          Everything you need to write about RocketWords, CometMath, and Glosgalax: facts,
-          descriptions, app icons, screenshots, and video. Use them freely in articles and reviews
-          about the apps.
-        </p>
-      </section>
-
       <section class="wrap" aria-labelledby="apps">
-        <h2 id="apps">The apps</h2>
-        <div class="app-list">
-          <article class="app rw">
-            <div class="app-head">
-              <img src="media/rocketwords-icon.png" alt="" />
-              <h3 class="wordmark">Rocket<b>Words</b></h3>
-            </div>
-            <p class="short">
-              Reading fluency practice for kids 6 and up: read each word before it disappears.
-            </p>
-            <p class="long">
-              A word flashes on the screen and disappears, and your child types the word they saw.
-              RocketWords is a reading game for kids 6 and up, built around reading fluency:
-              recognizing familiar words at a glance, without sounding them out. With every level,
-              the word stays on the screen for a little less time. Four difficulty levels with ten
-              levels each, from short everyday words for brand-new readers to long words from school
-              subjects.
-            </p>
+        <div class="section-head">
+          <p>No. 1</p>
+          <h2 id="apps">The apps</h2>
+        </div>
+
+        <article class="app">
+          <aside>
+            <img src="media/rocketwords-icon.png" alt="" />
             <dl class="facts">
               <div>
                 <dt>Developer</dt>
@@ -355,82 +539,58 @@
                 </dd>
               </div>
             </dl>
-            <h4>Screenshots</h4>
-            <ul class="shots">
-              <li>
-                <a href="../rocketwords/media/start.jpg" download
-                  ><img
-                    src="../rocketwords/media/start.jpg"
-                    alt="The start screen with the difficulty levels"
-                    loading="lazy"
-                /></a>
-              </li>
-              <li>
-                <a href="../rocketwords/media/ordet.jpg" download
-                  ><img
-                    src="../rocketwords/media/ordet.jpg"
-                    alt="The word READ appears for a moment"
-                    loading="lazy"
-                /></a>
-              </li>
-              <li>
-                <a href="../rocketwords/media/ratt.jpg" download
-                  ><img
-                    src="../rocketwords/media/ratt.jpg"
-                    alt="Correct answer: READ turns green and scores points"
-                    loading="lazy"
-                /></a>
-              </li>
-              <li>
-                <a href="../rocketwords/media/svart.jpg" download
-                  ><img
-                    src="../rocketwords/media/svart.jpg"
-                    alt="The word domino in lowercase letters, on Hard"
-                    loading="lazy"
-                /></a>
-              </li>
-              <li>
-                <a href="../rocketwords/media/resultat.jpg" download
-                  ><img
-                    src="../rocketwords/media/resultat.jpg"
-                    alt="The result after a round, with three stars and a new record"
-                    loading="lazy"
-                /></a>
-              </li>
-              <li>
-                <a href="../rocketwords/media/installningar.jpg" download
-                  ><img
-                    src="../rocketwords/media/installningar.jpg"
-                    alt="Settings for speed and uppercase or lowercase letters"
-                    loading="lazy"
-                /></a>
-              </li>
-            </ul>
-            <div class="files">
-              <a class="file" href="media/rocketwords-icon.png" download
-                >App icon <small>PNG, 1024 × 1024</small></a
-              >
-              <a class="file" href="../rocketwords/media/klipp.mp4" download
-                >Gameplay video <small>MP4, 4 MB</small></a
-              >
-              <a class="file" href="../rocketwords/">Website</a>
-            </div>
-          </article>
-
-          <article class="app km">
-            <div class="app-head">
-              <img src="media/cometmath-icon.png" alt="" />
-              <h3 class="wordmark">Comet<b>Math</b></h3>
-            </div>
+          </aside>
+          <div>
+            <p class="kicker">Reading</p>
+            <h3>RocketWords</h3>
             <p class="short">
-              Math facts for kids 6 and up: addition, subtraction, times tables, and division.
+              Reading fluency practice for kids 6 and up: read each word before it disappears.
             </p>
             <p class="long">
-              CometMath is a math game for kids 6 and up that focuses on mental math and math fact
-              fluency: facts like 8 + 5 and 7 × 8, practiced until the answers stick. There's no
-              countdown clock, but quick answers earn more points. Four operations with four
-              difficulty levels each.
+              A word flashes on the screen and disappears, and your child types the word they saw.
+              RocketWords is a reading game for kids 6 and up, built around reading fluency:
+              recognizing familiar words at a glance, without sounding them out. With every level,
+              the word stays on the screen for a little less time. Four difficulty levels with ten
+              levels each, from short everyday words for brand-new readers to long words from school
+              subjects.
             </p>
+            <figure class="promo">
+              <a href="media/rocketwords-promo.jpg" download
+                ><img
+                  src="media/rocketwords-promo.jpg"
+                  alt="RocketWords promo image"
+                  loading="lazy"
+              /></a>
+              <figcaption>
+                RocketWords: the word appears for a moment, then the child types it.
+              </figcaption>
+            </figure>
+            <ul class="files">
+              <li>
+                <a href="media/rocketwords-promo.jpg" download
+                  >Promo image <small>JPG, 3840 × 2560</small></a
+                >
+              </li>
+              <li>
+                <a href="media/rocketwords-icon.png" download
+                  >App icon <small>PNG, 1024 × 1024</small></a
+                >
+              </li>
+              <li>
+                <a href="../rocketwords/media/klipp.mp4" download
+                  >Gameplay video <small>MP4, 4 MB</small></a
+                >
+              </li>
+              <li>
+                <a href="../rocketwords/">Website <small>rocketwords</small></a>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="app">
+          <aside>
+            <img src="media/cometmath-icon.png" alt="" />
             <dl class="facts">
               <div>
                 <dt>Developer</dt>
@@ -460,75 +620,51 @@
                 </dd>
               </div>
             </dl>
-            <h4>Screenshots</h4>
-            <ul class="shots">
-              <li>
-                <a href="../cometmath/media/start.jpg" download
-                  ><img
-                    src="../cometmath/media/start.jpg"
-                    alt="The start screen with addition, subtraction, multiplication, and division"
-                    loading="lazy"
-                /></a>
-              </li>
-              <li>
-                <a href="../cometmath/media/svar.jpg" download
-                  ><img
-                    src="../cometmath/media/svar.jpg"
-                    alt="The problem 9 + 2 with the answer 11 typed in"
-                    loading="lazy"
-                /></a>
-              </li>
-              <li>
-                <a href="../cometmath/media/ratt.jpg" download
-                  ><img
-                    src="../cometmath/media/ratt.jpg"
-                    alt="Correct answer: 9 + 2 = 11 scores points"
-                    loading="lazy"
-                /></a>
-              </li>
-              <li>
-                <a href="../cometmath/media/resultat.jpg" download
-                  ><img
-                    src="../cometmath/media/resultat.jpg"
-                    alt="The result: 10 of 10 correct, three stars, and a new record"
-                    loading="lazy"
-                /></a>
-              </li>
-              <li>
-                <a href="../cometmath/media/installningar.jpg" download
-                  ><img
-                    src="../cometmath/media/installningar.jpg"
-                    alt="Settings for language, time limit, sound, and vibration"
-                    loading="lazy"
-                /></a>
-              </li>
-            </ul>
-            <div class="files">
-              <a class="file" href="media/cometmath-icon.png" download
-                >App icon <small>PNG, 1024 × 1024</small></a
-              >
-              <a class="file" href="../cometmath/media/klipp.mp4" download
-                >Gameplay video <small>MP4, 5 MB</small></a
-              >
-              <a class="file" href="../cometmath/">Website</a>
-            </div>
-          </article>
-
-          <article class="app gg">
-            <div class="app-head">
-              <img src="media/glosgalax-icon.png" alt="" />
-              <h3 class="wordmark">Glos<b>galax</b></h3>
-            </div>
+          </aside>
+          <div>
+            <p class="kicker">Math</p>
+            <h3>CometMath</h3>
             <p class="short">
-              Vocabulary practice for kids 9 to 12: get ready for the weekly word test at school.
+              Math facts for kids 6 and up: addition, subtraction, times tables, and division.
             </p>
             <p class="long">
-              Glosgalax helps kids learn the week's vocabulary words for the test at school. The
-              child or a parent types or pastes the word list, and the child practices in steps by
-              writing the words, just like on the test, with less help each step. Every word the
-              child knows lights a star in the list's constellation. There are no points: the goal
-              is to be ready for the test.
+              CometMath is a math game for kids 6 and up that focuses on mental math and math fact
+              fluency: facts like 8 + 5 and 7 × 8, practiced until the answers stick. There's no
+              countdown clock, but quick answers earn more points. Four operations with four
+              difficulty levels each.
             </p>
+            <figure class="promo">
+              <a href="media/cometmath-promo.jpg" download
+                ><img src="media/cometmath-promo.jpg" alt="CometMath promo image" loading="lazy"
+              /></a>
+              <figcaption>CometMath: work out the answer and type it.</figcaption>
+            </figure>
+            <ul class="files">
+              <li>
+                <a href="media/cometmath-promo.jpg" download
+                  >Promo image <small>JPG, 3840 × 2560</small></a
+                >
+              </li>
+              <li>
+                <a href="media/cometmath-icon.png" download
+                  >App icon <small>PNG, 1024 × 1024</small></a
+                >
+              </li>
+              <li>
+                <a href="../cometmath/media/klipp.mp4" download
+                  >Gameplay video <small>MP4, 5 MB</small></a
+                >
+              </li>
+              <li>
+                <a href="../cometmath/">Website <small>cometmath</small></a>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="app">
+          <aside>
+            <img src="media/glosgalax-icon.png" alt="" />
             <dl class="facts">
               <div>
                 <dt>Developer</dt>
@@ -555,104 +691,158 @@
                 <dd>Swedish (the word lists can be in any language)</dd>
               </div>
             </dl>
+          </aside>
+          <div>
+            <p class="kicker">Vocabulary</p>
+            <h3>Glosgalax</h3>
+            <p class="short">
+              Vocabulary practice for kids 9 to 12: get ready for the weekly word test at school.
+            </p>
+            <p class="long">
+              Glosgalax helps kids learn the week's vocabulary words for the test at school. The
+              child or a parent types or pastes the word list, and the child practices in steps by
+              writing the words, just like on the test, with less help each step. Every word the
+              child knows lights a star in the list's constellation. There are no points: the goal
+              is to be ready for the test.
+            </p>
             <h4>Screenshots</h4>
-            <ul class="shots">
+            <ul class="shots glos">
               <li>
-                <a href="../glosgalax/media/start.jpg" download
-                  ><img
-                    src="../glosgalax/media/start.jpg"
-                    alt="The start screen with the child's word lists and their constellations"
-                    loading="lazy"
-                /></a>
+                <figure>
+                  <a href="../glosgalax/media/start.jpg" download
+                    ><img
+                      src="../glosgalax/media/start.jpg"
+                      alt="The start screen with the child's word lists and their constellations"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>
+                    The start screen with the child's word lists and their constellations
+                  </figcaption>
+                </figure>
               </li>
               <li>
-                <a href="../glosgalax/media/skriv.jpg" download
-                  ><img
-                    src="../glosgalax/media/skriv.jpg"
-                    alt="A new word list: Swedish words and their English translations"
-                    loading="lazy"
-                /></a>
+                <figure>
+                  <a href="../glosgalax/media/skriv.jpg" download
+                    ><img
+                      src="../glosgalax/media/skriv.jpg"
+                      alt="A new word list: Swedish words and their English translations"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>
+                    A new word list: Swedish words and their English translations
+                  </figcaption>
+                </figure>
               </li>
               <li>
-                <a href="../glosgalax/media/lista.jpg" download
-                  ><img
-                    src="../glosgalax/media/lista.jpg"
-                    alt="A word list with the test date, the constellation, and the practice steps"
-                    loading="lazy"
-                /></a>
+                <figure>
+                  <a href="../glosgalax/media/lista.jpg" download
+                    ><img
+                      src="../glosgalax/media/lista.jpg"
+                      alt="A word list with the test date, the constellation, and the practice steps"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>
+                    A word list with the test date, the constellation, and the practice steps
+                  </figcaption>
+                </figure>
               </li>
               <li>
-                <a href="../glosgalax/media/trana.jpg" download
-                  ><img
-                    src="../glosgalax/media/trana.jpg"
-                    alt="Correct answer: the child typed cloud for moln"
-                    loading="lazy"
-                /></a>
+                <figure>
+                  <a href="../glosgalax/media/trana.jpg" download
+                    ><img
+                      src="../glosgalax/media/trana.jpg"
+                      alt="Correct answer: the child typed cloud for moln"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>Correct answer: the child typed cloud for moln</figcaption>
+                </figure>
               </li>
               <li>
-                <a href="../glosgalax/media/nastan.jpg" download
-                  ><img
-                    src="../glosgalax/media/nastan.jpg"
-                    alt="Almost right: the app shows how rain is spelled"
-                    loading="lazy"
-                /></a>
+                <figure>
+                  <a href="../glosgalax/media/nastan.jpg" download
+                    ><img
+                      src="../glosgalax/media/nastan.jpg"
+                      alt="Almost right: the app shows how rain is spelled"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>Almost right: the app shows how rain is spelled</figcaption>
+                </figure>
               </li>
               <li>
-                <a href="../glosgalax/media/resultat.jpg" download
-                  ><img
-                    src="../glosgalax/media/resultat.jpg"
-                    alt="The result after a round, with the whole constellation lit"
-                    loading="lazy"
-                /></a>
+                <figure>
+                  <a href="../glosgalax/media/resultat.jpg" download
+                    ><img
+                      src="../glosgalax/media/resultat.jpg"
+                      alt="The result after a round, with the whole constellation lit"
+                      loading="lazy"
+                  /></a>
+                  <figcaption>
+                    The result after a round, with the whole constellation lit
+                  </figcaption>
+                </figure>
               </li>
             </ul>
-            <div class="files">
-              <a class="file" href="media/glosgalax-icon.png" download
-                >App icon <small>PNG, 1024 × 1024</small></a
-              >
-              <a class="file" href="../glosgalax/">Website (Swedish)</a>
-            </div>
-          </article>
-        </div>
+            <ul class="files">
+              <li>
+                <a href="media/glosgalax-icon.png" download
+                  >App icon <small>PNG, 1024 × 1024</small></a
+                >
+              </li>
+              <li>
+                <a href="../glosgalax/">Website <small>Swedish</small></a>
+              </li>
+            </ul>
+          </div>
+        </article>
         <p class="note">Press releases and full-size store screenshots will be added at launch.</p>
       </section>
 
       <section class="wrap" aria-labelledby="maker">
-        <h2 id="maker">Who makes the apps</h2>
-        <div class="text">
-          <p>
-            No Swell Studio is Daniel Sandberg, a software developer with many years of experience.
-            He made RocketWords and CometMath together with his two kids, ages 6 and 8, who have
-            played the games, come up with new ideas, and helped shape them.
-          </p>
-          <p>
-            He got tired of kids' apps where the game crowds out the learning, and of all the ads
-            and tracking that pull children's attention away. In his apps the task is the game: read
-            the word and type it, work out the answer and type it. Distractions are kept to a
-            minimum, so kids can sit down and practice for a while.
-          </p>
+        <div class="section-head">
+          <p>No. 2</p>
+          <h2 id="maker">The maker</h2>
         </div>
-        <ul class="promise">
-          <li>No in-app purchases</li>
-          <li>No ads</li>
-          <li>No tracking</li>
-          <li>No account</li>
-          <li>Works offline</li>
-        </ul>
+        <div class="story">
+          <div class="cols">
+            <p>
+              No Swell Studio is Daniel Sandberg, a software developer with many years of
+              experience. He made RocketWords and CometMath together with his two kids, ages 6 and
+              8, who have played the games, come up with new ideas, and helped shape them.
+            </p>
+            <p>
+              He got tired of kids' apps where the game crowds out the learning, and of all the ads
+              and tracking that pull children's attention away. In his apps the task is the game:
+              read the word and type it, work out the answer and type it. Distractions are kept to a
+              minimum, so kids can sit down and practice for a while.
+            </p>
+          </div>
+          <p class="pull">In his apps, the task is the game.</p>
+          <ul class="promise">
+            <li>No in-app purchases</li>
+            <li>No ads</li>
+            <li>No tracking</li>
+            <li>No account</li>
+            <li>Works offline</li>
+          </ul>
+        </div>
       </section>
 
       <section class="contact wrap" aria-labelledby="contact">
-        <h2 id="contact">Contact</h2>
-        <div class="text">
-          <p>Questions, interviews, or review copies: email Daniel.</p>
+        <div class="section-head">
+          <p>No. 3</p>
+          <h2 id="contact">Contact</h2>
         </div>
+        <p>Questions, interviews, or review copies: email Daniel.</p>
         <a href="mailto:hi@noswell.se">hi@noswell.se</a>
       </section>
     </main>
-    <footer class="site-foot">
+    <footer class="colophon">
       <div class="wrap">
-        <a href="../">No Swell Studio</a>
-        <span>© 2026 No Swell Studio</span>
+        <p class="masthead"><i>the</i>Press room</p>
+        <p class="dateline">
+          <a href="../">No Swell Studio</a>
+          <span>© 2026 No Swell Studio</span>
+        </p>
       </div>
     </footer>
   </body>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Intern sida för teamet och testare. Länkas inte från andra sidor. -->
     <meta name="robots" content="noindex, nofollow" />
-    <title>Spellogiken i Raketord, Kometmatte och Glosgalax</title>
+    <title>Spellogiken i Raketord och Kometmatte</title>
     <meta name="theme-color" content="#3B6F7E" />
     <link rel="icon" href="../favicon.svg" />
     <link rel="stylesheet" href="spellogik.css" />
@@ -110,8 +110,8 @@
         <div>
           <h1>Så fungerar spelen</h1>
           <p>
-            Nivåer, rundor, stjärnor, medaljer och poäng i Raketord och Kometmatte, och hur
-            Glosgalax tränar glosor. För teamet och testare.
+            Nivåer, rundor, stjärnor, medaljer och poäng i Raketord och Kometmatte. För teamet och
+            testare. Glosgalax har en <a href="glosgalax.html">egen sida</a>.
           </p>
         </div>
         <svg class="" viewBox="0 0 100 160" aria-hidden="true"><use href="#comet" /></svg>
@@ -163,7 +163,8 @@
             <b>Hur räknas poängen?</b
             ><span
               >Ett rätt svar ger 10 poäng, ett snabbt 20 och ett blixtsnabbt 30. Fel svar ger 0. I
-              Raketord ger hastigheten ×2–×4 lite extra på rundan. <a href="#poang">Poäng</a></span
+              Raketord ger hastigheten ×1,2–×1,4 och Skriv utan rutor lite extra på rundan.
+              <a href="#poang">Poäng</a></span
             >
           </li>
           <li>
@@ -210,10 +211,7 @@
             <a href="#prov"><span class="num">10</span>Provversionen på webben</a>
           </li>
           <li>
-            <a href="#glosgalax"><span class="num">11</span>Glosgalax</a>
-          </li>
-          <li>
-            <a href="#ordlista"><span class="num">12</span>Ordlista</a>
+            <a href="#ordlista"><span class="num">11</span>Ordlista</a>
           </li>
         </ol>
         <div class="legend" style="margin-top: 4px">
@@ -509,9 +507,8 @@
               </div>
             </div>
             <p>
-              Lätt har bara ljudenliga ord, som skrivs som de låter. Vanliga ord kommer först,
-              ovanligare ord kommer med i de högre svårighetsgraderna. I en runda kommer orden från
-              det kortaste till det längsta.
+              Lätt har bara ljudenliga ord, som skrivs som de låter. De högre svårighetsgraderna tar
+              också med ovanligare ord. I en runda kommer orden från det kortaste till det längsta.
             </p>
             <h3>Nivån avgör hur länge ordet visas</h3>
             <p>Ordet visas en kort stund och försvinner sedan. Ju högre nivå, desto kortare tid.</p>
@@ -749,8 +746,8 @@
             <ul>
               <li><b>Nivå 1:</b> steg 1, de lättaste uppgifterna.</li>
               <li>
-                <b>Nivå 2–9:</b> cirka 6 nya uppgifter från nivåns steg och cirka 4 som repetition
-                från tidigare steg.
+                <b>Nivå 2–9:</b> oftast 6 nya uppgifter från nivåns steg och 4 som repetition från
+                tidigare steg. Har steget färre blir det mer repetition.
               </li>
               <li><b>Nivå 10:</b> en blandning av alla uppgifter i svårighetsgraden.</li>
             </ul>
@@ -758,7 +755,9 @@
               <p><b>Ingen klocka som rinner ut.</b> Uppgiften står kvar tills barnet svarar.</p>
               <p>
                 En <b>tidsgräns</b> finns som tillval i inställningarna. Den är av från början. När
-                den är på gäller dubbla referenstiden (se <a href="#poang">Poäng</a>).
+                den är på gäller dubbla referenstiden (se <a href="#poang">Poäng</a>). När tiden tar
+                slut rättas det som står i rutan, en tom ruta är fel, och skärmen visar "Tiden tog
+                slut!". Inställningen läses när spelomgången startar och gäller hela den.
               </p>
             </div>
           </div>
@@ -896,7 +895,10 @@
         <div class="flow">
           <div class="step">
             <h4>Intro</h4>
-            <p>Nivån, en kort ledtext och knappen Start.</p>
+            <p>
+              Nivån, en kort ledtext och knappen Start. Bara när spelet startas från kortet och
+              efter Börja om. Nästa nivå och Försök igen går direkt till nedräkningen.
+            </p>
           </div>
           <div class="down" aria-hidden="true">
             <svg viewBox="0 0 16 22">
@@ -936,14 +938,22 @@
               <div class="slots" aria-hidden="true">
                 <span>S</span><span>O</span><span class="active"></span>
               </div>
-              <p>Barnet skriver ordet i rutorna, en ruta per bokstav, och trycker <b>Klar</b>.</p>
+              <p>
+                Barnet skriver ordet i rutorna, en ruta per bokstav, och trycker <b>Klar</b>. Klar
+                går att trycka när alla rutor är fyllda (utan rutor räcker en bokstav). Ord 2–10
+                kommer efter ett kort sikte, utan ny nedräkning.
+              </p>
             </div>
             <div class="step app-step km">
               <h4>Kometmatte</h4>
               <div class="task" aria-label="3 + 4 = 7">
                 <span>3 + 4 =</span><span class="answer">7</span>
               </div>
-              <p>Uppgiften visas. Barnet skriver svaret på sifferblocket och trycker <b>OK</b>.</p>
+              <p>
+                Uppgiften visas. Barnet skriver svaret på sifferblocket och trycker <b>OK</b>. Rutan
+                tar högst 3 siffror och ingen inledande nolla, och OK går inte att trycka med tom
+                ruta.
+              </p>
             </div>
           </div>
           <div class="down" aria-hidden="true">
@@ -1004,12 +1014,26 @@
             </p>
             <p>Stor eller liten bokstav spelar ingen roll. Accenter spelar roll.</p>
             <div class="compare"><span>SOL = sol ✓</span><span>ä ≠ a</span></div>
+            <p>
+              <b>Säga ord</b> (inställning, av från början): när den är av tas flera tecken på en
+              gång inte emot, och "Ingen diktering" visas. Det stoppar diktering, inklistring och
+              ord som dras över tangenterna. När den är på tas bokstäverna emot som om de skrivits,
+              och ett inpratat ord ger samma poäng och stjärnor som ett skrivet. Emoji och tecken
+              som inte är bokstäver stoppas alltid. Gäller bara telefonens tangentbord (iOS-appen
+              och webben i mobilen).
+            </p>
           </div>
           <div class="panel">
             <p><span class="tag shared">Båda apparna</span></p>
             <p>
               <b>Avbryta:</b> barnet kan gå ur när som helst. Den rundan ger inga poäng och inga
               stjärnor.
+            </p>
+            <p>
+              <b>Gå vidare:</b> rätt eller fel står kvar tills barnet trycker på spelytan, Fortsätt
+              eller Enter, tidigast 300 ms efter svaret. Med inställningen
+              <b>Gå vidare automatiskt</b> (av från början) går spelet vidare av sig självt efter
+              1,15 s vid rätt och 3,16 s vid fel.
             </p>
           </div>
         </div>
@@ -1070,8 +1094,8 @@
           </div>
         </div>
         <p class="muted" style="font-size: 15px">
-          Vid 3–4 rätt visar resultatet ”Nästan!”. En nivå som klarats med 5 rätt har 0 stjärnor och
-          räcker inte till brons.
+          Vid 3–4 rätt visar resultatet ”Nästan!” och vid 0–2 ”Bra kämpat!”. En nivå som klarats med
+          5 rätt har 0 stjärnor och räcker inte till brons.
         </p>
         <div class="two">
           <div class="panel">
@@ -1149,8 +1173,8 @@
               <span class="when">Ja, nivå 1–9</span>
               <h4>Nivå klarad!</h4>
               <p>
-                Raketen flyger ett steg upp i nivåstegen. Med 5 rätt får nivån en bock men ingen
-                stjärna.
+                Raketen (kometen i Kometmatte) flyger ett steg upp i nivåstegen. Med 5 rätt får
+                nivån en bock men ingen stjärna.
               </p>
               <div class="btns">
                 <span class="btn">Nästa nivå</span><small>poängen följer med</small>
@@ -1162,7 +1186,7 @@
             <div class="outcome ok">
               <span class="when">Ja, nivå 10</span>
               <h4>Du klarade alla nivåer!</h4>
-              <p>Raketen flyger upp ur stegen.</p>
+              <p>Raketen (kometen) flyger upp ur stegen.</p>
               <div class="btns">
                 <span class="btn">Prova Mellan</span><small>nästa svårighetsgrad</small>
               </div>
@@ -1172,7 +1196,10 @@
             <div class="outcome no">
               <span class="when">Nej, 0–4 rätt</span>
               <h4>Inte klarad</h4>
-              <p>”Du behöver 5 rätt av 10 för att gå vidare.” Vid 3–4 rätt står det ”Nästan!”.</p>
+              <p>
+                ”Du behöver 5 rätt av 10 för att gå vidare.” Vid 3–4 rätt står det ”Nästan!” och vid
+                0–2 ”Bra kämpat!”.
+              </p>
               <div class="btns">
                 <span class="btn alt">Försök igen</span><small>bara den</small>
               </div>
@@ -1186,6 +1213,20 @@
             <p>
               Över nivå 1 finns även knappen <b>Börja om från nivå 1</b>. Då börjar en ny spelomgång
               på 0 poäng och en ny <a href="#medaljer">genomgång</a>.
+            </p>
+            <p>
+              Efter en runda sparas platsen som knapparna leder till: nästa nivå med poängen efter
+              klarad nivå, annars samma nivå med 0 poäng. Efter klarad nivå 10 blir det nivå 10 med
+              0 poäng.
+            </p>
+            <p>
+              <b>Prova Mellan</b> (och så vidare) fortsätter på den svårighetsgradens sparade plats,
+              med dess poäng.
+            </p>
+            <p>
+              <b>Nollställ framsteg</b> i inställningarna tömmer rekord, stjärnor, medaljer,
+              framstegen för ord och uppgifter, sparade platser och de nyss visade. Inställningarna
+              finns kvar.
             </p>
           </div>
           <div class="panel">
@@ -1232,7 +1273,9 @@
               Fem nivåer syns i taget, och resten sveps fram. På en bredare skärm blir stegen och
               raketen större. Klarade nivåer har en bock och sina stjärnor. Nivå 3 här klarades med
               5 rätt: bock men ingen stjärna. Raketen står på nivån som spelas. Nivåerna ovanför är
-              låsta.
+              låsta. Efter rundan går bara nivån där raketen hamnar att trycka på: som Nästa nivå
+              efter klarad nivå, som Försök igen efter missad. Efter klarad nivå 10 går stegen inte
+              att trycka på.
             </p>
           </div>
         </div>
@@ -1309,8 +1352,8 @@
             <li>
               <span class="mark reset"></span
               ><span
-                ><b>Nivåerna över</b> nollställs till 0. Den som går tillbaka och spelar en lägre
-                nivå börjar alltså en ny genomgång.</span
+                ><b>Nivåerna över</b> nollställs till 0. Den som börjar om från nivå 1 börjar alltså
+                en ny genomgång.</span
               >
             </li>
           </ul>
@@ -1606,7 +1649,7 @@
               >
             </div>
             <p class="action">
-              Går tillbaka, spelar nivå 3 och får
+              Börjar om från nivå 1 och får
               <span class="stars" role="img" aria-label="3 stjärnor"
                 ><svg class="st" aria-hidden="true"><use href="#star" /></svg
                 ><svg class="st" aria-hidden="true"><use href="#star" /></svg
@@ -1615,21 +1658,21 @@
             </p>
             <span class="when-label">Efter</span>
             <div class="levels">
-              <span role="img" aria-label="Nivå 1: 2 stjärnor"
-                ><svg class="st off" aria-hidden="true"><use href="#star" /></svg
+              <span class="up" role="img" aria-label="Nivå 1: 3 stjärnor"
+                ><svg class="st" aria-hidden="true"><use href="#star" /></svg
                 ><svg class="st" aria-hidden="true"><use href="#star" /></svg
                 ><svg class="st" aria-hidden="true"><use href="#star" /></svg
                 ><span class="lvl sm done">1</span></span
-              ><span role="img" aria-label="Nivå 2: 2 stjärnor"
+              ><span class="reset" role="img" aria-label="Nivå 2: 0 stjärnor"
                 ><svg class="st off" aria-hidden="true"><use href="#star" /></svg
-                ><svg class="st" aria-hidden="true"><use href="#star" /></svg
-                ><svg class="st" aria-hidden="true"><use href="#star" /></svg
-                ><span class="lvl sm done">2</span></span
-              ><span class="up" role="img" aria-label="Nivå 3: 3 stjärnor"
-                ><svg class="st" aria-hidden="true"><use href="#star" /></svg
-                ><svg class="st" aria-hidden="true"><use href="#star" /></svg
-                ><svg class="st" aria-hidden="true"><use href="#star" /></svg
-                ><span class="lvl sm done">3</span></span
+                ><svg class="st off" aria-hidden="true"><use href="#star" /></svg
+                ><svg class="st off" aria-hidden="true"><use href="#star" /></svg
+                ><span class="lvl sm">2</span></span
+              ><span class="reset" role="img" aria-label="Nivå 3: 0 stjärnor"
+                ><svg class="st off" aria-hidden="true"><use href="#star" /></svg
+                ><svg class="st off" aria-hidden="true"><use href="#star" /></svg
+                ><svg class="st off" aria-hidden="true"><use href="#star" /></svg
+                ><span class="lvl sm">3</span></span
               ><span class="reset" role="img" aria-label="Nivå 4: 0 stjärnor"
                 ><svg class="st off" aria-hidden="true"><use href="#star" /></svg
                 ><svg class="st off" aria-hidden="true"><use href="#star" /></svg
@@ -1671,7 +1714,7 @@
               <svg class="medal silver" viewBox="0 0 20 24" role="img" aria-label="Silver">
                 <use href="#medal" /></svg
               ><span
-                >Nivå 4–10 nollställs och en ny genomgång börjar. Silvermedaljen från förra
+                >Nivå 2–10 nollställs och en ny genomgång börjar. Silvermedaljen från förra
                 genomgången finns kvar.</span
               >
             </div>
@@ -2027,6 +2070,7 @@
             <div class="body">
               <p>En medalj per räknesätt och svårighetsgrad, alltså 16 medaljer.</p>
               <p><b>Räknesättskortet</b> visar fyra små medaljer, en per svårighetsgrad.</p>
+              <p><b>Svårighetskortet</b> har stapeln och prispallen, som Raketords startkort.</p>
               <div class="mock plum">
                 <h4>+ Plus</h4>
                 <div class="fours">
@@ -2072,11 +2116,21 @@
               <use href="#medal" />
             </svg>
             <p class="congrats">Grattis! Du fick brons!</p>
-            <p class="next">Silver: minst två stjärnor på nivå 1 till 10 i ett svep.</p>
+            <p class="next">
+              Nästa medalj
+              <span class="stars" role="img" aria-label="2 stjärnor"
+                ><svg class="st" aria-hidden="true"><use href="#star" /></svg
+                ><svg class="st" aria-hidden="true"><use href="#star" /></svg
+              ></span>
+              =
+              <svg class="medal silver" viewBox="0 0 20 24" role="img" aria-label="Silver">
+                <use href="#medal" />
+              </svg>
+            </p>
           </div>
           <p class="mock-caption">
-            Resultatet visar medaljen stor, med kravet för nästa medalj under. Guld har ingen rad om
-            nästa.
+            Resultatet visar medaljen stor, och under den nästa medalj med stjärnorna den kräver på
+            varje nivå. Guld har ingen rad om nästa.
           </p>
         </div>
       </section>
@@ -2149,7 +2203,8 @@
           <h3>Snabbhet</h3>
           <p>
             Varje ord och uppgift har en <b>referenstid</b>. Svarstiden räknas från att rutorna
-            visas tills barnet trycker Klar eller OK.
+            visas tills barnet trycker Klar eller OK. Börjar barnet skriva i Raketord medan ordet
+            syns, räknas den från första bokstaven.
           </p>
           <div>
             <div
@@ -2303,8 +2358,8 @@
           <ul>
             <li>
               <b>Bonus</b> är det som snabba svar gav utöver 10 per rätt svar, i Raketord också
-              hastigheten. Resultatet visar den för sig, men den ingår redan i rundpoängen.
-              Exemplet: 10 rätt, 4 Blixtsnabbt, 3 Snabbt och 3 Rätt på ×1.
+              hastigheten och Skriv utan rutor. Resultatet visar den för sig, men den ingår redan i
+              rundpoängen. Exemplet: 10 rätt, 4 Blixtsnabbt, 3 Snabbt och 3 Rätt på ×1.
             </li>
             <li>
               <b>Rekord</b> är den bästa spelomgången per svårighetsgrad: i Raketord per ordspråk, i
@@ -2355,6 +2410,8 @@
         <p class="muted" style="font-size: 15px">Lätt, nivå 1.</p>
         <p>
           Hastigheten gäller en hel runda och byts bara mellan rundor. Den höjs aldrig av sig själv.
+          Den första väljs i välkomsten: ”Har just börjat läsa” ger ×1, ”Läser enkla texter” ×2 och
+          ”Läser flytande” ×3.
         </p>
         <div class="two">
           <div class="panel">
@@ -2379,6 +2436,37 @@
               gång. Samma lapp stämplas in mitt på skärmen, men ödmjuk: ”Ingen brådska!”, att orden
               syns längre tid så att man hinner läsa i lugn och ro, och en knapp med ett steg lägre.
               Inget om att det gick dåligt och inget om poäng. Ett tryck på lappen stänger den.
+            </p>
+          </div>
+        </div>
+        <p>
+          Knappen med förslaget växlar bara mellan förslaget och hastigheten barnet hade. Valet
+          sparas som inställning och gäller nästa runda. Den spelade rundans poäng ändras inte.
+        </p>
+        <div class="two">
+          <div class="panel">
+            <h3>Visa ordet igen</h3>
+            <p>
+              Medan barnet skriver står ett öga nere till höger. Det visar samma ord igen, högst 2
+              gånger per ord: första gången halva tiden, andra gången en fjärdedel. Det som redan är
+              skrivet står kvar. Svarstiden fortsätter under tiden, så det kostar bara snabbhet. Ett
+              rätt svar räknas annars som vanligt.
+            </p>
+            <p>
+              Har barnet inte skrivit något 5 sekunder efter att ordet försvann, och inte använt
+              ögat för ordet, kommer tipset "Missade du ordet? Tryck på ögat." i en bubbla, och ögat
+              pulserar. Tipset försvinner vid första bokstaven eller när ögat trycks. Inställningen
+              Tips om ögat stänger av det.
+            </p>
+          </div>
+          <div class="panel">
+            <h3>Skriv utan rutor</h3>
+            <p>
+              En inställning: barnet skriver på en rad, utan en ruta per bokstav, och ser inte hur
+              långt ordet är. Svårare, så rundan ger 0,2 mer: ×1,2 på ×1 och ×1,6 på ×4. Vid fel
+              visas rätt ord, men inte vilka bokstäver som var fel. Svaret kan bli högst 30
+              bokstäver, eller ordets längd om ordet är längre, så att gränsen inte avslöjar ordet.
+              Inställningen läses när rundan börjar.
             </p>
           </div>
         </div>
@@ -2431,8 +2519,8 @@
         </div>
         <div class="key">
           <span
-            ><span class="chip" style="border-style: dashed; opacity: 0.55">ORD</span> bland de 100
-            senast visade: kommer efter andra i samma grupp</span
+            ><span class="chip" style="border-style: dashed; opacity: 0.55">ORD</span> nyss visat
+            (de 100 senaste orden i Raketord): kommer efter andra i samma grupp</span
           >
         </div>
         <ul>
@@ -2441,9 +2529,11 @@
             aldrig emot barnet.
           </li>
           <li>På nivå 10 kommer ord och uppgifter som redan klarats på nivå 10 sist.</li>
+          <li>De nyss visade sparas inte: listan töms när appen startas.</li>
           <li>
             <b>Försök igen</b> tar med orden och uppgifterna som blev fel i rundan, före allt annat,
-            och fyller på med nya. Blev allt fel kommer samma tio igen.
+            och fyller på med nya. Blev allt fel kommer samma tio igen. I provversionen kommer
+            alltid samma tio igen.
           </li>
         </ul>
         <div class="panel km">
@@ -2458,6 +2548,10 @@
               Samma uppgift i spegelvänd form, som 3 + 4 och 4 + 3, kommer aldrig i samma runda.
             </li>
             <li>Högst två uppgifter i en runda har samma svar.</li>
+            <li>
+              Nyss visade är de 20 senaste uppgifterna. De väntar tills alla andra är slut, oavsett
+              grupp, men minst 4 uppgifter kommer alltid från nivåns steg.
+            </li>
             <li>
               Vilka uppgifter som finns och på vilken nivå de kommer:
               <a href="uppgifter.html">Kometmattes uppgifter</a>.
@@ -2490,191 +2584,15 @@
           Ett tryck på något låst, eller på Fler nivåer efter klarad nivå 3, visar en liten ruta
           ”Finns i appen”. Ett gult band PROV står på menyskärmarna, aldrig i spelet.
         </p>
+        <p>
+          Sparad plats: efter klarad nivå 3 sparas nivå 3 med 0 poäng. En sparad plats över nivå 3,
+          till exempel från testversionen på samma adress, startar på nivå 1.
+        </p>
       </section>
 
       <!-- 11 -->
-      <section class="box" id="glosgalax">
-        <h2><span class="num">11</span>Glosgalax</h2>
-        <p class="lead">
-          Barnet lägger in veckans glosor och tränar genom att skriva dem, som på förhöret. Inga
-          nivåer, poäng, medaljer eller rekord: målet är att bli redo för förhöret. Avsnitten ovan
-          gäller inte Glosgalax. Specen finns i <code>apps/glosraket/docs/spel.md</code>.
-        </p>
-
-        <h3>Listorna</h3>
-        <ul>
-          <li>
-            En lista har 3–20 ordpar. Namn och datum för förhöret är frivilliga. Med datum visar
-            startskärmen hur långt det är kvar.
-          </li>
-          <li>
-            Provversionen på webben: bara en lista, med 3–5 ordpar. Ny lista har sedan hänglås och
-            visar rutan ”Finns i appen”, och bandet PROV står på menyskärmarna, som i de andra
-            apparna. Allt annat fungerar som i appen.
-          </li>
-          <li>
-            Orden kommer in på två sätt, som går att blanda: <b>Skriv själv</b> (en ny lista öppnas
-            direkt där) och <b>Klistra in</b> en text, som nås därifrån. Dubbletter hoppas över.
-          </li>
-          <li>
-            Listan tränas i en riktning åt gången (till exempel moln → cloud), och varje riktning
-            har egna bockar i stegen. Riktningen väljs på listans skärm och går inte att byta mitt i
-            en runda. Om ett ord sitter gäller däremot åt båda hållen. Ändras ett ord börjar det om,
-            och stegens bockar tas bort.
-          </li>
-        </ul>
-
-        <h3>Stjärnbilden</h3>
-        <ul>
-          <li>
-            Varje lista har en egen stjärnbild med en stjärna per ord. Samma lista ger alltid samma
-            form, och formen växer med en stjärna när ett ord läggs till.
-          </li>
-          <li>
-            Ett ord <b>sitter</b> när det blir rätt utan hjälp: i Skriv fritt, Repetera eller Prov.
-            Lika många stjärnor som ord som sitter lyser. Fel eller nästan rätt där släcker en
-            stjärna igen. Med rutor ändras inget, så "Nu kan du" efter rundan visas först när något
-            ord sitter. Det spelar ingen roll åt vilket håll: rätt åt något håll tänder, fel åt
-            något håll släcker.
-          </li>
-          <li>
-            Medan orden skrivs in (Skriv själv och Klistra in) är de grå prickar, eftersom de inte
-            är tränade än. Varje ord blir en prick först när det läggs till: ingen ring visar en
-            stjärna som inte finns än. När man trycker Klar i Skriv själv fälls tangentbordet ner,
-            stjärnbilden växer och listans uppgifter kommer fram. Där tänds den som loggan på
-            startskärmen, en stjärna i taget, och en slumpad stjärna får skenet. Tillbaka därifrån
-            har ingen övergång. Ett ordpar som redan finns läggs inte till två gånger: fälten skakar
-            till och paret som redan finns lyser upp i listan. Nya listor börjar med svenska först.
-          </li>
-          <li>
-            I Träna visar stjärnbilden <b>rundans stjärnor</b>: den är grå när rundan börjar, varje
-            rätt svar tänder en stjärna och när rundan är klar lyser alla. Vilka ord som sitter syns
-            på listans skärm.
-          </li>
-        </ul>
-
-        <h3>Stegen i trappan</h3>
-        <div class="scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Steg</th>
-                <th>Hjälp</th>
-                <th>Ordning</th>
-                <th>Tänder stjärnor</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>1 Lär dig</td>
-                <td>rutor, hela ordet står svagt</td>
-                <td>listans</td>
-                <td>nej</td>
-              </tr>
-              <tr>
-                <td>2 Börja skriva</td>
-                <td>rutor, varannan bokstav</td>
-                <td>listans</td>
-                <td>nej</td>
-              </tr>
-              <tr>
-                <td>3 Antal bokstäver</td>
-                <td>tomma rutor</td>
-                <td>listans</td>
-                <td>nej</td>
-              </tr>
-              <tr>
-                <td>4 Skriv fritt</td>
-                <td>ingen</td>
-                <td>listans</td>
-                <td>ja</td>
-              </tr>
-              <tr>
-                <td>5 Repetera</td>
-                <td>ingen</td>
-                <td>blandad</td>
-                <td>ja</td>
-              </tr>
-              <tr>
-                <td>6 Prov</td>
-                <td>ingen, och ingen rättning förrän i slutet</td>
-                <td>blandad</td>
-                <td>ja</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p>
-          Alla steg går att välja. Det första som inte är bockat föreslås som Nästa. Ett steg bockas
-          när rundan är klar; Prov bara när alla svar var rätt.
-        </p>
-
-        <h3>En runda</h3>
-        <ul>
-          <li>
-            Alla listans ord kommer. Rätt svar tar ordet ur rundan. Fel eller nästan rätt lägger det
-            sist, så att det kommer igen. Rundan är klar när varje ord har blivit rätt en gång.
-          </li>
-          <li>
-            Ingen tid går ut: rättningen står kvar tills barnet trycker Fortsätt. Svaren sparas
-            direkt, även om rundan avbryts.
-          </li>
-          <li>
-            <b>Nästan rätt</b> är ett litet stavfel (en bokstav fel, för mycket, för lite eller två
-            som bytt plats) i ord med minst 4 bokstäver. Det räknas som fel, men visar rätt
-            stavning. Stor eller liten bokstav spelar ingen roll. Alternativ som
-            <code>stor/stort</code> och frivilliga delar som <code>(a) cloud</code> går bra.
-          </li>
-          <li>
-            Prov är som förhöret: varje ord en gång, utan rutor, och resultatet först på slutet ("8
-            av 10 rätt").
-          </li>
-          <li>
-            I Träna tänder varje rätt svar en stjärna i rundans stjärnbild. Efter rundan står hur
-            många ord som var rätt direkt och vilka som blev fel. Utan ett enda fel kommer
-            fyrverkerier; med fel uppmanas barnet att göra övningen en gång till.
-          </li>
-          <li>
-            <b>Hela listan klar:</b> alla sex steg är bockade åt det valda hållet och alla ord
-            sitter. Den rundan eller det provet som gör listan klar firas en gång: hela stjärnbilden
-            lyser och "Hela listan är klar!". Fyrverkerierna kommer när provet hade alla rätt.
-          </li>
-        </ul>
-
-        <h3>Hur redo</h3>
-        <div class="scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Steg</th>
-                <th>När</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Redo</td>
-                <td>alla ord sitter</td>
-              </tr>
-              <tr>
-                <td>Nästan</td>
-                <td>minst tre femtedelar sitter</td>
-              </tr>
-              <tr>
-                <td>På väg</td>
-                <td>minst ett ord sitter</td>
-              </tr>
-              <tr>
-                <td>Inte än</td>
-                <td>inget ord sitter</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- 12 -->
       <section class="box" id="ordlista">
-        <h2><span class="num">12</span>Ordlista</h2>
+        <h2><span class="num">11</span>Ordlista</h2>
         <dl class="glossary">
           <div>
             <dt>Runda</dt>
@@ -2699,9 +2617,9 @@
           <div>
             <dt>Genomgång</dt>
             <dd>
-              Nivå 1 till 10 i ett svep. Spelar barnet en lägre nivå nollställs nivåerna över den
-              och en ny genomgång börjar. Inte samma sak som spelomgång: Försök igen ger en ny
-              spelomgång men samma genomgång.
+              Nivå 1 till 10 i ett svep. Börjar barnet om från nivå 1 nollställs nivå 2–10 och en ny
+              genomgång börjar. Inte samma sak som spelomgång: Försök igen ger en ny spelomgång men
+              samma genomgång.
             </dd>
           </div>
           <div>
@@ -2724,7 +2642,7 @@
           </div>
           <div>
             <dt>Nivåstege</dt>
-            <dd>Nivåerna som trappsteg med raketen på nivån som spelas.</dd>
+            <dd>Nivåerna som trappsteg med raketen (kometen i Kometmatte) på nivån som spelas.</dd>
           </div>
           <div>
             <dt>Sparad plats</dt>
@@ -2732,11 +2650,16 @@
           </div>
           <div>
             <dt>Referenstid</dt>
-            <dd>Tiden för Snabbt. Hälften av den ger Blixtsnabbt.</dd>
+            <dd>
+              Tiden snabbheten mäts mot: inom 0,6 gånger den är Blixtsnabbt, inom 1,2 gånger Snabbt.
+            </dd>
           </div>
           <div>
             <dt>Bonus</dt>
-            <dd>Det snabbheten gav extra. Ingår redan i rundpoängen.</dd>
+            <dd>
+              Det snabba svar gav extra, i Raketord också hastigheten och Skriv utan rutor. Ingår
+              redan i rundpoängen.
+            </dd>
           </div>
           <div>
             <dt>Rekord</dt>
@@ -2748,6 +2671,6 @@
         </dl>
       </section>
     </main>
-    <footer>Spellogiken i apparna, 2026-11-24.</footer>
+    <footer>Spellogiken i apparna, 2026-12-03.</footer>
   </body>
 </html>

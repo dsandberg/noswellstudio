@@ -254,6 +254,18 @@ strong {
   color: #f3ede2;
   margin-top: 8px;
 }
+.top a {
+  color: inherit;
+}
+/* Glosgalax egen sida: appens natthimmel och gula stjärnor. */
+.top.gg {
+  background: linear-gradient(160deg, #26324a, #1e283c);
+}
+.top.gg .top-inner > svg {
+  width: 44px;
+  height: 44px;
+  fill: #f2c25c;
+}
 @media (max-width: 520px) {
   .top-inner {
     grid-template-columns: 1fr 1fr;

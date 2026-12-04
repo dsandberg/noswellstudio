@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en" class="glos">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Inte sökbar än: tas bort när sidan ska synas i sökmotorer. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Try the VocabGalaxy beta in your browser</title>
+    <meta
+      name="description"
+      content="Help us test VocabGalaxy, vocabulary practice for kids 9–12. Try the beta for free, right in your browser, and tell us what you think."
+    />
+    <meta name="theme-color" content="#26324A" />
+    <link rel="icon" href="../glosgalax/favicon.png" />
+    <link
+      rel="preload"
+      href="../fonts/Fredoka_600SemiBold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../fonts/Fredoka_700Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../fonts/Jost_400Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../fonts/Jost_600SemiBold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <!-- Appens stjärnbild från startsidan (src/components/HeroConstellation.tsx) -->
+        <symbol id="constellation" viewBox="4 14 232 122">
+          <path
+            d="M18 112L60 90L102 98L138 62L186 34L224 68L198 112"
+            fill="none"
+            stroke="var(--hl)"
+            stroke-width="2.5"
+            stroke-opacity=".6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M198 112L150 120"
+            stroke="#5C6A86"
+            stroke-width="2"
+            stroke-dasharray="1 6"
+            stroke-linecap="round"
+          />
+          <circle
+            cx="150"
+            cy="120"
+            r="10"
+            fill="none"
+            stroke="var(--on-sky-muted)"
+            stroke-width="1.5"
+            stroke-dasharray="2 4"
+          />
+          <circle cx="150" cy="120" r="3.5" fill="var(--on-sky-muted)" />
+          <path
+            d="M18 104L20.1 109.1L25.6 109.5L21.4 113.1L22.7 118.5L18 115.6L13.3 118.5L14.6 113.1L10.4 109.5L15.9 109.1ZM60 81L62.4 86.7L68.6 87.2L63.9 91.3L65.3 97.3L60 94L54.7 97.3L56.1 91.3L51.4 87.2L57.6 86.7ZM102 90L104.1 95.1L109.6 95.5L105.4 99.1L106.7 104.5L102 101.6L97.3 104.5L98.6 99.1L94.4 95.5L99.9 95.1ZM138 51L140.9 58L148.5 58.6L142.7 63.5L144.5 70.9L138 67L131.5 70.9L133.3 63.5L127.5 58.6L135.1 58ZM186 21L189.4 29.3L198.4 30L191.6 35.8L193.6 44.5L186 39.9L178.4 44.5L180.4 35.8L173.6 30L182.6 29.3ZM224 59L226.4 64.7L232.6 65.2L227.9 69.3L229.3 75.3L224 72L218.7 75.3L220.1 69.3L215.4 65.2L221.6 64.7ZM198 102L200.6 108.4L207.5 108.9L202.3 113.4L203.9 120.1L198 116.5L192.1 120.1L193.7 113.4L188.5 108.9L195.4 108.4Z"
+            fill="var(--hl)"
+            stroke="var(--hl-edge)"
+            stroke-width="1"
+          />
+        </symbol>
+        <!-- Himlakropparna i appen (src/components/sky/) -->
+        <clipPath id="body-clip"><circle r="50" /></clipPath>
+        <symbol id="ringed" viewBox="-100 -50 200 100">
+          <g transform="translate(0 0) rotate(-14)">
+            <path
+              d="M -90 0 A 90 19 0 0 1 90 0"
+              stroke="var(--planet-ring)"
+              stroke-width="10"
+              fill="none"
+            />
+            <path
+              d="M -72 0 A 72 14.5 0 0 1 72 0"
+              stroke="var(--planet-ring)"
+              stroke-width="8"
+              fill="none"
+            />
+          </g>
+          <g clip-path="url(#body-clip)">
+            <circle r="50" fill="var(--planet)" />
+            <g transform="rotate(-14)">
+              <rect x="-50" y="-50" width="100" height="18" fill="var(--body-shade)" />
+              <rect x="-50" y="-24" width="100" height="6" fill="var(--body-sheen)" />
+              <rect x="-50" y="26" width="100" height="7" fill="var(--body-shade)" />
+            </g>
+            <g transform="translate(0 8) rotate(-14)">
+              <path
+                d="M 90 0 A 90 19 0 0 1 -90 0"
+                stroke="var(--body-shade)"
+                stroke-width="10"
+                fill="none"
+              />
+              <path
+                d="M 72 0 A 72 14.5 0 0 1 -72 0"
+                stroke="var(--body-shade)"
+                stroke-width="8"
+                fill="none"
+              />
+            </g>
+            <circle
+              cx="-10"
+              cy="-10"
+              r="80"
+              stroke="var(--body-shade)"
+              stroke-width="50"
+              fill="none"
+            />
+          </g>
+          <g transform="translate(0 0) rotate(-14)">
+            <path
+              d="M 90 0 A 90 19 0 0 1 -90 0"
+              stroke="var(--planet-ring)"
+              stroke-width="10"
+              fill="none"
+            />
+            <path
+              d="M 72 0 A 72 14.5 0 0 1 -72 0"
+              stroke="var(--planet-ring)"
+              stroke-width="8"
+              fill="none"
+            />
+          </g>
+        </symbol>
+        <symbol id="giant" viewBox="-50 -50 100 100">
+          <g clip-path="url(#body-clip)">
+            <circle r="50" fill="var(--gas-giant)" />
+            <g transform="rotate(-8)">
+              <rect x="-50" y="-36" width="100" height="7" fill="var(--gas-giant-band)" />
+              <rect x="-50" y="-20" width="100" height="10" fill="var(--gas-giant-band)" />
+              <rect x="-50" y="-2" width="100" height="6" fill="var(--gas-giant-band)" />
+              <rect x="-50" y="14" width="100" height="11" fill="var(--gas-giant-band)" />
+              <rect x="-50" y="33" width="100" height="7" fill="var(--gas-giant-band)" />
+              <ellipse cx="14" cy="20" rx="12" ry="7" fill="var(--gas-giant-spot)" />
+              <ellipse cx="12" cy="18" rx="6" ry="3" fill="var(--body-sheen)" />
+            </g>
+            <circle
+              cx="-10"
+              cy="-10"
+              r="80"
+              stroke="var(--body-shade)"
+              stroke-width="50"
+              fill="none"
+            />
+          </g>
+        </symbol>
+        <symbol id="small-planet" viewBox="-50 -50 100 100">
+          <g clip-path="url(#body-clip)">
+            <circle r="50" fill="var(--extra)" />
+            <ellipse cx="-4" cy="-46" rx="24" ry="12" fill="var(--body-sheen)" />
+            <ellipse cx="10" cy="8" rx="16" ry="8" fill="var(--body-shade)" />
+            <ellipse cx="-20" cy="22" rx="9" ry="5" fill="var(--body-shade)" />
+            <circle
+              cx="-10"
+              cy="-10"
+              r="80"
+              stroke="var(--body-shade)"
+              stroke-width="50"
+              fill="none"
+            />
+          </g>
+        </symbol>
+        <symbol id="star" viewBox="0 0 24 24">
+          <path
+            d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z"
+            fill="var(--star)"
+            stroke="var(--star)"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <!-- Appens molnbank (src/components/sky/CloudBank.tsx) -->
+        <filter id="cloud-shadow" x="-5%" y="-20%" width="110%" height="140%">
+          <feDropShadow dx="0" dy="-5" stdDeviation="0" flood-color="#000" flood-opacity="0.15" />
+        </filter>
+        <g id="cloud-1">
+          <circle cx="-355" cy="93" r="85" />
+          <circle cx="-235" cy="113" r="75" />
+          <circle cx="-75" cy="103" r="95" />
+          <circle cx="15" cy="107" r="75" />
+          <circle cx="35" cy="93" r="85" />
+          <circle cx="155" cy="113" r="75" />
+          <circle cx="315" cy="103" r="95" />
+          <circle cx="405" cy="107" r="75" />
+          <circle cx="425" cy="93" r="85" />
+          <circle cx="545" cy="113" r="75" />
+          <circle cx="705" cy="103" r="95" />
+          <circle cx="795" cy="107" r="75" />
+          <circle cx="815" cy="93" r="85" />
+          <circle cx="935" cy="113" r="75" />
+          <circle cx="1095" cy="103" r="95" />
+          <circle cx="1185" cy="107" r="75" />
+          <circle cx="1205" cy="93" r="85" />
+          <circle cx="1325" cy="113" r="75" />
+          <circle cx="1485" cy="103" r="95" />
+          <circle cx="1575" cy="107" r="75" />
+          <circle cx="1595" cy="93" r="85" />
+          <circle cx="1715" cy="113" r="75" />
+          <circle cx="1875" cy="103" r="95" />
+          <circle cx="1965" cy="107" r="75" />
+        </g>
+        <g id="cloud-2">
+          <circle cx="-355" cy="133" r="75" />
+          <circle cx="-40" cy="136" r="80" />
+          <circle cx="35" cy="133" r="75" />
+          <circle cx="350" cy="136" r="80" />
+          <circle cx="425" cy="133" r="75" />
+          <circle cx="740" cy="136" r="80" />
+          <circle cx="815" cy="133" r="75" />
+          <circle cx="1130" cy="136" r="80" />
+          <circle cx="1205" cy="133" r="75" />
+          <circle cx="1520" cy="136" r="80" />
+          <circle cx="1595" cy="133" r="75" />
+          <circle cx="1910" cy="136" r="80" />
+        </g>
+        <g id="cloud-3">
+          <circle cx="10" cy="138" r="60" />
+          <circle cx="400" cy="138" r="60" />
+          <circle cx="790" cy="138" r="60" />
+          <circle cx="1180" cy="138" r="60" />
+          <circle cx="1570" cy="138" r="60" />
+          <circle cx="1960" cy="138" r="60" />
+        </g>
+        <g id="cloud-4">
+          <circle cx="-310" cy="158" r="70" />
+          <circle cx="-190" cy="148" r="70" />
+          <circle cx="-75" cy="167" r="75" />
+          <circle cx="80" cy="158" r="70" />
+          <circle cx="200" cy="148" r="70" />
+          <circle cx="315" cy="167" r="75" />
+          <circle cx="470" cy="158" r="70" />
+          <circle cx="590" cy="148" r="70" />
+          <circle cx="705" cy="167" r="75" />
+          <circle cx="860" cy="158" r="70" />
+          <circle cx="980" cy="148" r="70" />
+          <circle cx="1095" cy="167" r="75" />
+          <circle cx="1250" cy="158" r="70" />
+          <circle cx="1370" cy="148" r="70" />
+          <circle cx="1485" cy="167" r="75" />
+          <circle cx="1640" cy="158" r="70" />
+          <circle cx="1760" cy="148" r="70" />
+          <circle cx="1875" cy="167" r="75" />
+        </g>
+        <g id="cloud-5">
+          <circle cx="-355" cy="179" r="65" />
+          <circle cx="-230" cy="190" r="70" />
+          <circle cx="-115" cy="189" r="65" />
+          <circle cx="-10" cy="176" r="60" />
+          <circle cx="35" cy="179" r="65" />
+          <circle cx="160" cy="190" r="70" />
+          <circle cx="275" cy="189" r="65" />
+          <circle cx="380" cy="176" r="60" />
+          <circle cx="425" cy="179" r="65" />
+          <circle cx="550" cy="190" r="70" />
+          <circle cx="665" cy="189" r="65" />
+          <circle cx="770" cy="176" r="60" />
+          <circle cx="815" cy="179" r="65" />
+          <circle cx="940" cy="190" r="70" />
+          <circle cx="1055" cy="189" r="65" />
+          <circle cx="1160" cy="176" r="60" />
+          <circle cx="1205" cy="179" r="65" />
+          <circle cx="1330" cy="190" r="70" />
+          <circle cx="1445" cy="189" r="65" />
+          <circle cx="1550" cy="176" r="60" />
+          <circle cx="1595" cy="179" r="65" />
+          <circle cx="1720" cy="190" r="70" />
+          <circle cx="1835" cy="189" r="65" />
+          <circle cx="1940" cy="176" r="60" />
+        </g>
+      </defs>
+    </svg>
+
+    <div class="sky">
+      <div class="sky-deco" aria-hidden="true">
+        <i class="dot big tw" style="left: 62.3%; top: 66.8%; --d: 1.3s"></i
+        ><i class="dot big" style="left: 94.2%; top: 66.6%; --d: 1.57s"></i
+        ><i class="dot big" style="left: 2.9%; top: 41.9%; --d: 1.84s"></i
+        ><i class="dot" style="left: 64.9%; top: 81.1%; --d: 2.11s"></i
+        ><i class="dot tw" style="left: 46.9%; top: 22.2%; --d: 2.38s"></i
+        ><i class="dot" style="left: 57.4%; top: 1.2%; --d: 2.65s"></i
+        ><i class="dot big" style="left: 27.9%; top: 82.5%; --d: 2.92s"></i
+        ><i class="dot" style="left: 16%; top: 71.7%; --d: 3.19s"></i
+        ><i class="dot tw" style="left: 61.7%; top: 11.4%; --d: 3.46s"></i
+        ><i class="dot" style="left: 87.1%; top: 18.9%; --d: 3.73s"></i
+        ><i class="dot" style="left: 98.2%; top: 78.5%; --d: 4s"></i
+        ><i class="dot big" style="left: 96.1%; top: 48.5%; --d: 4.27s"></i
+        ><i class="dot big tw" style="left: 20.5%; top: 84.7%; --d: 4.54s"></i
+        ><i class="dot" style="left: 96.7%; top: 80.4%; --d: 4.81s"></i
+        ><i class="dot" style="left: 36.1%; top: 14.9%; --d: 5.08s"></i
+        ><i class="dot big" style="left: 6.5%; top: 27.1%; --d: 5.35s"></i
+        ><i class="dot tw" style="left: 0.3%; top: 61%; --d: 5.62s"></i
+        ><i class="dot" style="left: 31%; top: 73.7%; --d: 5.89s"></i
+        ><i class="dot big" style="left: 31.6%; top: 43.3%; --d: 6.16s"></i
+        ><i class="dot" style="left: 5.7%; top: 87.8%; --d: 6.43s"></i
+        ><i class="dot tw" style="left: 75%; top: 76%; --d: 6.7s"></i
+        ><i class="dot" style="left: 78.8%; top: 33%; --d: 6.97s"></i
+        ><i class="dot" style="left: 0.9%; top: 4.2%; --d: 7.24s"></i
+        ><i class="dot big" style="left: 95.5%; top: 17.7%; --d: 7.51s"></i
+        ><i class="dot tw" style="left: 93%; top: 84.8%; --d: 7.78s"></i
+        ><i class="dot big" style="left: 35.5%; top: 47.2%; --d: 8.05s"></i
+        ><svg class="gold" style="left: 24%; top: 20%; width: 20px; --d: 1.7s">
+          <use href="#star" /></svg
+        ><svg class="gold" style="left: 66%; top: 14%; width: 18px; --d: 2.01s">
+          <use href="#star" /></svg
+        ><svg class="gold" style="left: 46%; top: 6%; width: 24px; --d: 2.32s">
+          <use href="#star" /></svg
+        ><svg class="gold" style="left: 8%; top: 40%; width: 16px; --d: 2.63s">
+          <use href="#star" /></svg
+        ><svg class="gold" style="left: 90%; top: 62%; width: 14px; --d: 2.94s">
+          <use href="#star" />
+        </svg>
+        <svg class="body giant"><use href="#giant" /></svg>
+        <svg class="body small-planet"><use href="#small-planet" /></svg>
+        <i class="meteor m1"></i><i class="meteor m2"></i>
+      </div>
+      <header class="site-head">
+        <div class="wrap">
+          <a class="logo" href="./">
+            <svg aria-hidden="true"><use href="#constellation" /></svg>
+            <span class="wordmark">Vocab<b>Galaxy</b></span>
+          </a>
+          <nav aria-label="Page">
+            <a href="#get-started">Get started</a>
+            <a href="#what-to-test">What to look for</a>
+            <a href="#feedback">Feedback</a>
+            <a href="./">About VocabGalaxy</a>
+          </nav>
+          <a class="lang-switch" href="../glosgalax/testa.html" hreflang="sv" lang="sv">Svenska</a>
+        </div>
+      </header>
+
+      <main class="hero" id="top">
+        <div class="wrap">
+          <div class="hero-text">
+            <span class="eyebrow">Beta in your browser</span>
+            <h1>Help us test VocabGalaxy</h1>
+            <p class="lead">
+              VocabGalaxy is an app for kids 9–12: your child adds this week's words and practices
+              by typing them, just like on the test. Before the app is released, we'd love your
+              help: try it with your child and tell us what works and what could be better.
+            </p>
+            <a class="btn" href="https://dsandberg.github.io/glosgalax-test/">Try the beta</a>
+            <p class="test-note">
+              The beta runs right in your browser, with room for a short list.
+            </p>
+            <div class="facts">
+              <span>Free during the beta</span><span>No account</span><span>No ads</span>
+            </div>
+          </div>
+          <div class="hero-phone">
+            <svg class="body ringed"><use href="#ringed" /></svg>
+            <div class="phone">
+              <img
+                src="../glosgalax/media/trana.jpg"
+                alt='The child typed "cloud" for the Swedish word "moln" and got it right'
+              />
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <svg
+      class="clouds"
+      viewBox="0 0 1440 152"
+      preserveAspectRatio="xMidYMin slice"
+      aria-hidden="true"
+    >
+      <use class="drift-1" href="#cloud-1" filter="url(#cloud-shadow)" />
+      <use class="drift-2" href="#cloud-2" filter="url(#cloud-shadow)" />
+      <use class="drift-3" href="#cloud-3" filter="url(#cloud-shadow)" />
+      <use class="drift-4" href="#cloud-4" filter="url(#cloud-shadow)" />
+      <use class="drift-5" href="#cloud-5" filter="url(#cloud-shadow)" />
+    </svg>
+
+    <section class="paper" id="get-started">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Get started</span>
+          <h2>Try the beta in three steps</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Open the beta</h3>
+            <p>
+              Click or tap Try the beta. VocabGalaxy opens right in your browser, and there's
+              nothing to install.
+            </p>
+          </li>
+          <li>
+            <h3>Add a few words</h3>
+            <p>Type in a few of this week's words and their translations, or paste them in.</p>
+          </li>
+          <li>
+            <h3>Practice</h3>
+            <p>
+              Let your child practice step by step until they know the words, as much or as little
+              as you like. Even a short session helps us.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" id="what-to-test">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">What to look for</span>
+          <h2>Things to look for while you try it</h2>
+        </div>
+        <div class="learn-grid">
+          <div>
+            <h3>Does your child understand the steps?</h3>
+            <p>
+              Can your child get started on their own, or do they need help? Is anything hard to
+              understand?
+            </p>
+          </div>
+          <div>
+            <h3>Is it easy to add the words?</h3>
+            <p>Did typing or pasting the words go smoothly? Did anything go wrong?</p>
+          </div>
+          <div>
+            <h3>Is the help at the right level?</h3>
+            <p>Does it get too easy or too hard as the help fades with each step?</p>
+          </div>
+          <div>
+            <h3>Does everything work?</h3>
+            <p>Does anything freeze, look odd, or go wrong?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper help" id="feedback">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Feedback</span>
+          <h2>Tell us what you think</h2>
+          <p>
+            All feedback is welcome, big or small. It helps just as much to hear that everything
+            worked.
+          </p>
+        </div>
+        <div class="learn-grid">
+          <div>
+            <h3>By email</h3>
+            <p>
+              Write to <a href="mailto:hi@noswell.se">hi@noswell.se</a>. It helps to tell us which
+              computer, phone, or tablet you used and how old your child is.
+            </p>
+          </div>
+          <div>
+            <h3>With a screenshot</h3>
+            <p>
+              If something looks odd, take a screenshot, attach it to your email, and tell us
+              briefly what happened.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <svg
+      class="clouds flip"
+      viewBox="0 0 1440 152"
+      preserveAspectRatio="xMidYMin slice"
+      aria-hidden="true"
+    >
+      <use class="drift-1" href="#cloud-1" filter="url(#cloud-shadow)" />
+      <use class="drift-2" href="#cloud-2" filter="url(#cloud-shadow)" />
+      <use class="drift-3" href="#cloud-3" filter="url(#cloud-shadow)" />
+      <use class="drift-4" href="#cloud-4" filter="url(#cloud-shadow)" />
+      <use class="drift-5" href="#cloud-5" filter="url(#cloud-shadow)" />
+    </svg>
+
+    <section class="sky cta" id="try">
+      <div class="sky-deco" aria-hidden="true">
+        <svg class="gold" style="left: 10%; top: 22%; width: 18px; --d: 1.7s">
+          <use href="#star" /></svg
+        ><svg class="gold" style="left: 84%; top: 16%; width: 22px; --d: 2.01s">
+          <use href="#star" /></svg
+        ><svg class="gold" style="left: 92%; top: 70%; width: 14px; --d: 2.32s">
+          <use href="#star" /></svg
+        ><svg class="gold" style="left: 18%; top: 74%; width: 14px; --d: 2.63s">
+          <use href="#star" />
+        </svg>
+        <i class="meteor m1"></i>
+      </div>
+      <div class="wrap">
+        <svg class="big-rocket" aria-hidden="true"><use href="#constellation" /></svg>
+        <h2>Try VocabGalaxy</h2>
+        <p>Vocabulary practice for kids 9–12, right in your browser. Free during the beta.</p>
+        <a class="btn" href="https://dsandberg.github.io/glosgalax-test/">Try the beta</a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <a class="sibling" href="../rocketwords/test.html">
+          <img src="../raketord/media/ikon.png" alt="" />
+          <span>
+            <small>Also in beta</small>
+            <strong>RocketWords</strong>
+            Reading fluency practice, one word at a time.
+          </span>
+        </a>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="./">About VocabGalaxy</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="../">No Swell Studio</a>
+          <a href="../glosgalax/testa.html" hreflang="sv" lang="sv">Svenska</a>
+          <a href="mailto:hi@noswell.se">hi@noswell.se</a>
+          <span>© 2026 VocabGalaxy</span>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

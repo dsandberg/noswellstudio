@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Intern sida för teamet och testare. Länkas bara från spellogiksidan. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Spellogiken i Glosgalax</title>
+    <meta name="theme-color" content="#26324A" />
+    <link rel="icon" href="../favicon.svg" />
+    <link rel="stylesheet" href="spellogik.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <!-- En rundad femuddig stjärna. Färgen kommer från CSS. -->
+        <symbol id="star" viewBox="0 0 24 24">
+          <path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="top gg">
+      <div class="top-inner">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star" /></svg>
+        <div>
+          <h1>Så fungerar Glosgalax</h1>
+          <p>Listor, stjärnbilden, stegen och hur redo barnet är. För teamet och testare.</p>
+        </div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star" /></svg>
+      </div>
+    </header>
+
+    <main>
+      <section class="box">
+        <p class="lead">
+          Barnet lägger in veckans glosor och tränar genom att skriva dem, som på förhöret. Inga
+          nivåer, poäng, medaljer eller rekord: målet är att bli redo för förhöret. Därför har
+          Glosgalax en egen sida; Raketord och Kometmatte finns på
+          <a href="./">spellogiksidan</a>. Specen finns i <code>apps/glosraket/docs/spel.md</code>.
+        </p>
+      </section>
+
+      <nav class="box" aria-labelledby="innehall-rubrik">
+        <h2 id="innehall-rubrik">Innehåll</h2>
+        <ol class="toc">
+          <li>
+            <a href="#listorna"><span class="num">1</span>Listorna</a>
+          </li>
+          <li>
+            <a href="#stjarnbilden"><span class="num">2</span>Stjärnbilden</a>
+          </li>
+          <li>
+            <a href="#stegen"><span class="num">3</span>Stegen i trappan</a>
+          </li>
+          <li>
+            <a href="#runda"><span class="num">4</span>En runda</a>
+          </li>
+          <li>
+            <a href="#rattning"><span class="num">5</span>Rättningen</a>
+          </li>
+          <li>
+            <a href="#efter"><span class="num">6</span>Efter rundan och provet</a>
+          </li>
+          <li>
+            <a href="#redo"><span class="num">7</span>Hur redo och förhörets dag</a>
+          </li>
+          <li>
+            <a href="#sparas"><span class="num">8</span>Vad som sparas</a>
+          </li>
+          <li>
+            <a href="#ordlista"><span class="num">9</span>Ordlista</a>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- 1 -->
+      <section class="box" id="listorna">
+        <h2><span class="num">1</span>Listorna</h2>
+        <ul>
+          <li>
+            En lista har 3–20 ordpar. Varje sida av ett ordpar får ha högst 40 tecken och namnet
+            högst 30. Namn och datum för förhöret är frivilliga.
+          </li>
+          <li>
+            Orden kommer in på två sätt, som går att blanda: <b>Skriv själv</b> (en ny lista öppnas
+            direkt där) och <b>Klistra in</b> en text, som nås därifrån. Dubbletter hoppas över:
+            fälten skakar till och paret som redan finns lyser upp i listan.
+          </li>
+          <li>
+            En ny lista har appens språk först och engelska som det andra (på engelska: engelska och
+            spanska).
+          </li>
+          <li>
+            Listan tränas i en riktning åt gången (till exempel moln → cloud), och varje riktning
+            har egna bockar i stegen. Riktningen väljs på listans skärm och går inte att byta mitt i
+            en runda. Om ett ord sitter gäller däremot åt båda hållen.
+          </li>
+          <li>
+            Ändras ett ord börjar det om. Ändras ett ord eller kommer ett nytt till tas stegens
+            bockar bort, eftersom övningen inte längre gäller alla ord. Tas ett ord bort finns
+            bockarna kvar.
+          </li>
+          <li>
+            Startskärmen visar den senast tillagda listan först. Förhörets datum och träningen
+            ändrar inte ordningen.
+          </li>
+          <li>
+            Provversionen på webben: bara en lista, med 3–5 ordpar. Ny lista har sedan hänglås och
+            visar rutan "Finns i appen", och bandet PROVA står på menyskärmarna. Allt annat fungerar
+            som i appen, utom inställningen Säga ord.
+          </li>
+        </ul>
+      </section>
+
+      <!-- 2 -->
+      <section class="box" id="stjarnbilden">
+        <h2><span class="num">2</span>Stjärnbilden</h2>
+        <ul>
+          <li>
+            Varje lista har en egen stjärnbild med en stjärna per ord. Samma lista ger alltid samma
+            form, och formen växer med en stjärna när ett ord läggs till.
+          </li>
+          <li>
+            Ett ord <b>sitter</b> när det blir rätt utan hjälp: i Skriv fritt, Repetera eller Prov.
+            Lika många stjärnor som ord som sitter lyser. Fel eller nästan rätt där släcker en
+            stjärna igen. Med rutor ändras inget, så "Nu kan du" efter rundan visas först när något
+            ord sitter. Det spelar ingen roll åt vilket håll: rätt åt något håll tänder, fel åt
+            något håll släcker.
+          </li>
+          <li>
+            Medan orden skrivs in (Skriv själv och Klistra in) är de grå prickar, eftersom de inte
+            är tränade än. Varje ord blir en prick först när det läggs till. När man trycker Klar i
+            Skriv själv fälls tangentbordet ner, stjärnbilden växer och listans steg kommer fram.
+            Där tänds den som loggan på startskärmen, en stjärna i taget, och en slumpad stjärna får
+            skenet.
+          </li>
+          <li>
+            I Träna visar stjärnbilden <b>rundans stjärnor</b>: den är grå när rundan börjar, varje
+            rätt svar tänder en stjärna och när rundan är klar lyser alla. Vilka ord som sitter syns
+            på listans skärm.
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3 -->
+      <section class="box" id="stegen">
+        <h2><span class="num">3</span>Stegen i trappan</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Steg</th>
+                <th>Hjälp</th>
+                <th>Ordning</th>
+                <th>Tänder stjärnor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1 Lär dig</td>
+                <td>rutor, hela ordet står svagt</td>
+                <td>listans</td>
+                <td>nej</td>
+              </tr>
+              <tr>
+                <td>2 Börja skriva</td>
+                <td>rutor, varannan bokstav</td>
+                <td>listans</td>
+                <td>nej</td>
+              </tr>
+              <tr>
+                <td>3 Antal bokstäver</td>
+                <td>tomma rutor</td>
+                <td>listans</td>
+                <td>nej</td>
+              </tr>
+              <tr>
+                <td>4 Skriv fritt</td>
+                <td>ingen</td>
+                <td>listans</td>
+                <td>ja</td>
+              </tr>
+              <tr>
+                <td>5 Repetera</td>
+                <td>ingen</td>
+                <td>blandad</td>
+                <td>ja</td>
+              </tr>
+              <tr>
+                <td>6 Prov</td>
+                <td>ingen, och ingen rättning förrän i slutet</td>
+                <td>blandad</td>
+                <td>ja</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>
+            Steg 1–5 spelas med <b>Träna</b>, Prov med <b>Förhör mig</b>. Alla steg går att välja.
+          </li>
+          <li>
+            Det första steget som inte är bockat föreslås som Nästa och är valt när listan öppnas.
+            När alla är bockade är Prov valt. Vänd riktning väljer nästa steg åt det nya hållet.
+          </li>
+          <li>Ett steg bockas när rundan är klar; Prov bara när alla svar var rätt.</li>
+        </ul>
+      </section>
+
+      <!-- 4 -->
+      <section class="box" id="runda">
+        <h2><span class="num">4</span>En runda</h2>
+        <ul>
+          <li>
+            Alla listans ord kommer. Rätt svar tar ordet ur rundan. Fel eller nästan rätt lägger det
+            sist, så att det kommer igen. Rundan är klar när varje ord har blivit rätt en gång.
+          </li>
+          <li>
+            Ingen tid går ut: rättningen står kvar tills barnet trycker Fortsätt, tidigast 300 ms
+            efter rättningen. Svaren sparas direkt, även om rundan avbryts.
+          </li>
+          <li>
+            Kolla går inte att trycka med tom ruta. <b>Jag vet inte</b> (bara i Träna) räknas som
+            fel och visar rätt svar.
+          </li>
+          <li>
+            <b>Prov</b> är som förhöret: varje ord en gång, utan rutor, och resultatet först på
+            slutet ("8 av 10 rätt"). Nästa går att trycka med tom ruta, och det räknas som fel.
+          </li>
+          <li>
+            <b>Säga ord</b> (inställning, av från början, bara i appen): när den är av tas en
+            ändring som lägger till fler än ett tecken på en gång inte emot, och "Ingen diktering"
+            visas. Det stoppar diktering, inklistring och ord som dras över tangenterna, i Träna och
+            Prov, med och utan rutor. Blanksteg räknas inte. När den är på tas allt emot.
+          </li>
+        </ul>
+      </section>
+
+      <!-- 5 -->
+      <section class="box" id="rattning">
+        <h2><span class="num">5</span>Rättningen</h2>
+        <ul>
+          <li>
+            Stor eller liten bokstav spelar ingen roll, och inte heller extra blanksteg, ¿ och ¡,
+            punkt, utropstecken och frågetecken i slutet. Typografiska apostrofer räknas som
+            vanliga.
+          </li>
+          <li>
+            Alternativ som <code>stor/stort</code> och frivilliga delar som
+            <code>(a) cloud</code> går bra. I rutorna skrivs den första formen av svaret.
+          </li>
+          <li>
+            <b>Nästan rätt</b> är ett litet stavfel (en bokstav fel, för mycket, för lite eller två
+            som bytt plats) i ord med minst 4 bokstäver. Det räknas som fel, men visar rätt
+            stavning.
+          </li>
+          <li>
+            Accenter och å, ä och ö räknas: <code>cafe</code> för <code>café</code> är nästan rätt i
+            ord med minst 4 bokstäver, annars fel.
+          </li>
+        </ul>
+      </section>
+
+      <!-- 6 -->
+      <section class="box" id="efter">
+        <h2><span class="num">6</span>Efter rundan och provet</h2>
+        <ul>
+          <li>
+            <b>Träna:</b> efter rundan står hur många ord som var rätt direkt och vilka som blev
+            fel. Utan ett enda fel kommer fyrverkerier; med fel uppmanas barnet att göra steget en
+            gång till.
+          </li>
+          <li>
+            Sitter alla ord och återstår bara Prov (eller inget steg), visas "Du är redo för
+            förhöret!" i stället för "Bra tränat!".
+          </li>
+          <li>
+            <b>Prov:</b> "Du är redo för förhöret." står bara när listan är Redo; alla rätt räcker
+            inte, om ett ord missats tidigare och inte sitter än. Annars står "Snyggt! Träna lite
+            till…" när allt var rätt och "Träna lite till på orden som blev fel…" när något blev
+            fel. Då finns också knappen Repetera orden.
+          </li>
+          <li>
+            <b>Hela listan klar:</b> alla sex steg är bockade åt det valda hållet och alla ord
+            sitter. Den rundan eller det provet som gör listan klar firas en gång: hela stjärnbilden
+            lyser och "Hela listan är klar!". Fyrverkerierna kommer när provet hade alla rätt.
+          </li>
+        </ul>
+      </section>
+
+      <!-- 7 -->
+      <section class="box" id="redo">
+        <h2><span class="num">7</span>Hur redo och förhörets dag</h2>
+        <p>Hur redo räknas bara på hur många ord som sitter. Datumet påverkar det inte.</p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Steg</th>
+                <th>När</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Redo</td>
+                <td>alla ord sitter</td>
+              </tr>
+              <tr>
+                <td>Nästan</td>
+                <td>minst tre femtedelar sitter</td>
+              </tr>
+              <tr>
+                <td>På väg</td>
+                <td>minst ett ord sitter</td>
+              </tr>
+              <tr>
+                <td>Inte än</td>
+                <td>inget ord sitter</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>
+            Med datum visar startskärmen hur långt det är kvar: "Förhör i dag", "i morgon",
+            veckodagen när det är mindre än 7 dagar kvar, annars datumet. Efter dagen står "Förhöret
+            har varit".
+          </li>
+          <li>
+            Dagarna att välja bland är 15 vardagar från i dag, eller från närmaste måndag om det är
+            helg. Ett datum som redan är valt och inte finns bland dem står först.
+          </li>
+        </ul>
+      </section>
+
+      <!-- 8 -->
+      <section class="box" id="sparas">
+        <h2><span class="num">8</span>Vad som sparas</h2>
+        <p>
+          Allt sparas bara i telefonen: listorna med orden, om varje ord sitter och stegens bockar
+          per riktning, inställningarna och att välkomsten är stängd. Inga namn på barnet och inga
+          poäng.
+        </p>
+      </section>
+
+      <!-- 9 -->
+      <section class="box" id="ordlista">
+        <h2><span class="num">9</span>Ordlista</h2>
+        <dl class="glossary">
+          <div>
+            <dt>Lista</dt>
+            <dd>
+              Veckans glosor: 3–20 ordpar på två språk, med namn och förhörets dag om man vill.
+            </dd>
+          </div>
+          <div>
+            <dt>Riktning</dt>
+            <dd>Vilket språk som frågas och vilket som skrivs, till exempel moln → cloud.</dd>
+          </div>
+          <div>
+            <dt>Steg, trappan</dt>
+            <dd>De sex sätten att öva, från Lär dig till Prov.</dd>
+          </div>
+          <div>
+            <dt>Bockad</dt>
+            <dd>Ett steg som är klart åt den riktningen. Prov bara med alla rätt.</dd>
+          </div>
+          <div>
+            <dt>Runda</dt>
+            <dd>Ett steg med alla listans ord, tills varje ord har blivit rätt en gång.</dd>
+          </div>
+          <div>
+            <dt>Sitter</dt>
+            <dd>Ordet blev rätt utan hjälp senast det kom. Gäller åt båda hållen.</dd>
+          </div>
+          <div>
+            <dt>Stjärna</dt>
+            <dd>En per ord i stjärnbilden. Lyser när ordet sitter.</dd>
+          </div>
+          <div>
+            <dt>Hur redo</dt>
+            <dd>Inte än, På väg, Nästan eller Redo, efter hur många ord som sitter.</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+    <footer>Spellogiken i Glosgalax, 2026-12-03.</footer>
+  </body>
+</html>
